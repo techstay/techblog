@@ -3,7 +3,7 @@
 ## Blog & Content Guidelines
 
 - **Multilingual Support**: English content is located in `content/en/`, Simplified Chinese in `content/zh/`.
-- **Theme**: FixIt v1.0 alpha (git submodule at `themes/FixIt`). Note that Dart Sass is required for scss/sass assets.
+- **Theme**: Blowfish (git submodule at `themes/blowfish`).
 - **Content Integrity**: When updating or deleting posts, ensure no orphaned links exist in menus, taxonomies, or other articles.
 
 ## Version Control & Commit Guidelines

@@ -1,0 +1,19 @@
+<div class="mt-2 flex flex-wrap items-center text-xs text-neutral-500 dark:text-neutral-400" style="gap: 0.25rem 1rem;">
+  <span id="busuanzi_container_site_pv" style="display:none; margin-right: 1rem;">
+    <span data-vercount-label="pv">Views</span>
+    <span id="busuanzi_value_site_pv" class="font-medium text-primary-500 dark:text-primary-400" style="margin-left: 0.25rem;">-</span>
+  </span>
+  <span id="busuanzi_container_site_uv" style="display:none">
+    <span data-vercount-label="uv">Visitors</span>
+    <span id="busuanzi_value_site_uv" class="font-medium text-primary-500 dark:text-primary-400" style="margin-left: 0.25rem;">-</span>
+  </span>
+</div>
+<script>
+  if ((document.documentElement.lang || "").toLowerCase().startsWith("zh")) {
+    const pvLabel = document.querySelector('[data-vercount-label="pv"]');
+    const uvLabel = document.querySelector('[data-vercount-label="uv"]');
+    if (pvLabel) pvLabel.textContent = "总访问量";
+    if (uvLabel) uvLabel.textContent = "总访客数";
+  }
+</script>
+<script defer src="https://events.vercount.one/js"></script>
