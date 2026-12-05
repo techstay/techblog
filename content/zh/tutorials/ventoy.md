@@ -17,7 +17,7 @@ comment: true
 
 虽然官网也可以下载，但是速度很慢，推荐通过码云的[链接](https://gitee.com/longpanda/Ventoy/releases/)来下载。下载时候就选择带着 windows 标志的压缩包。
 
-![下载](https://s2.loli.net/2025/05/03/YuB1xcDJWlN8gke.png)
+![下载](https://files.seeusercontent.com/2026/12/05/Y1sn/image.avif)
 
 下载完成后解压文件，找到*Ventoy2Disk.exe*，即可启动 ventoy 主程序。
 
@@ -29,7 +29,7 @@ comment: true
 - 设备部分列出了当前的 U 盘设备，如果没有显示出来的话，可以重插一下，然后按右边的刷新按钮看看。
 - 设备下面的部分列出了当前本地的 ventoy 版本和 U 盘里安装的 ventoy 版本。如果下载了新版的 ventoy，点击下面的*升级按钮*就可以更新 U 盘里的版本了。
 
-![ventoy](https://s2.loli.net/2025/05/03/VWQLHMiIRbB6rTy.png)
+![ventoy](https://files.seeusercontent.com/2026/12/05/2yuK/image.avif)
 
 ## 开始使用
 
@@ -39,7 +39,7 @@ comment: true
 
 点击*配置选项*菜单，选中*安全启动支持*，然后点击下面的安装按钮，即可将 U 盘制作为 ventoy 启动盘。**注意该操作会清除 U 盘上的所有数据，在操作之前请确保 U 盘里没有重要数据。**
 
-![安装到U盘](https://s2.loli.net/2025/05/03/AqSMmxWNBIKH51P.png)
+![安装到U盘](https://files.seeusercontent.com/2026/12/05/No8o/image.avif)
 
 如果之前已经安装了 ventoy，要升级的话，就不用担心了，ventoy 升级的时候不会影响本地数据，可以直接升级。
 
@@ -65,11 +65,11 @@ comment: true
 
 推荐到[msdn 我告诉你](https://next.itellyou.cn/)上下载 windows 镜像文件，这里列出的都是微软原版镜像文件，无修改，安全可靠。由于 Win7、Win8 等系统均已停止支持，所以目前只推荐下载和安装 Win10 和 Win11 系统。
 
-![os list](https://s2.loli.net/2025/05/03/SvaKt7AzWblMnyE.png)
+![os list](https://files.seeusercontent.com/2026/12/05/xT2q/image.avif)
 
 点击系统图标，就可以切换到信息界面，下方就提供了下载链接。使用 BT 下载软件即可下载原版系统镜像资源。这里推荐下载*business 版*，安装的时候选择专业版，功能上和零售版的专业版一样，但是激活更加方便。
 
-![系统下载](https://s2.loli.net/2025/05/03/MGD3od8qF2IKOpE.png)
+![系统下载](https://files.seeusercontent.com/2026/12/05/2bBo/image.avif)
 
 下载完成后，将系统镜像放入 ventoy 启动盘里，就可以启动了。下载完成后，推荐先校验一下镜像文件，确保文件无误后再安装。
 
@@ -86,7 +86,7 @@ PE 系统是一种精简的 Windows 系统，一般会附带大量系统检测�
 
 办法很简单，切换到「生成 ISO」标签页，点击「生成 ISO」按钮，然后将生成的 ISO 文件放入 ventoy，以后就可以通过 ventoy 启动 PE 了。
 
-![生成ISO](https://s2.loli.net/2025/05/03/1wsPUJp8xjKzfrY.png)
+![生成ISO](https://files.seeusercontent.com/2026/12/05/xfB7/image.avif)
 
 ### 校验镜像
 
@@ -109,4 +109,4 @@ slmgr /skms kms.03k.org
 slmgr /ato
 ```
 
-![系统激活](https://s2.loli.net/2025/05/03/yXlQqew8bcUJ5Is.png)
+![系统激活](https://files.seeusercontent.com/2026/12/05/c0hW/image.avif)

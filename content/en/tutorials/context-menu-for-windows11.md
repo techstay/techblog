@@ -21,4 +21,4 @@ Next, install the appx package. If you are prompted that dependencies are missin
 
 The software is very easy to use. Click the plus sign on the left, then enter the menu item's title, launch path, parameters, icon, etc., and finally click Save at the bottom. This will successfully add a new Windows 11 context menu item, which you can use from the right-click menu in the future!
 
-🖼️ ![screenshot](https://s2.loli.net/2025/06/13/Te6DSaqCVfHzZwU.png)
+🖼️ ![screenshot](https://files.seeusercontent.com/2026/12/05/m6tM/20250613125340.avif)

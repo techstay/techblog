@@ -23,19 +23,19 @@ KeePassXC 是一个开源免费的密码管理器，它拥有众多强大的功�
 
 点击图中的新建数据库按钮，就会打开对话框，首先先要为数据库起一个名字，名字没有什么要求，正常起一个即可。
 
-![新建数据库](https://s2.loli.net/2025/05/03/WRDcgGZa1HtVPzw.png)
+![新建数据库](https://files.seeusercontent.com/2026/12/05/5mfF/image.avif)
 
 接下来需要设置数据库的格式和加密设置。这里的配置其实无需改变，默认配置即是最佳配置。解密时间如果没有特殊要求的话，默认的 1 秒足够。更长的解密时间会使用更多的转换次数，数据库也就更加安全，但是对应的，数据库的打开和保存也会花费更多时间。
 
-![加密设置](https://s2.loli.net/2025/05/03/vlhJyGH5rFuCAzt.png)
+![加密设置](https://files.seeusercontent.com/2026/12/05/j9sN/image.avif)
 
 如果有兴趣的话，也可以点击「高级设置」，自己对加密算法和转换次数进行修改。不同的配置需要消耗的时间也不同，配置完成之后，别忘了点击「基准 1 秒延迟」按钮，根据你的配置和设备性能计算出耗时 1 秒钟所需的计算次数。
 
-![高级设置](https://s2.loli.net/2025/05/03/L5hIErqFUnN97lx.png)
+![高级设置](https://files.seeusercontent.com/2026/12/05/0miZ/image.avif)
 
 最后需要为数据库添加一个密码，以后每次使用 KeePassXC 之前都需要输入密码才能打开数据库。**一旦忘记密码，就会永久丢失数据库，所以务必牢记密码！**
 
-![密码设置](https://s2.loli.net/2025/05/03/1xsXVnzNauTSIjL.png)
+![密码设置](https://files.seeusercontent.com/2026/12/05/dq9P/image.avif)
 
 如果你确认自己的电脑没有别人使用，同时也不想每次打开 KeePassXC 的时候都要输入密码，可以采用一种懒人方法，但是同样也会降低安全性。这种方法就是只使用密钥文件加密数据库。在密码设置这个对话框中，选择「添加额外保护」，选择「添加密钥文件」，然后选择「生成」，就可以生成一个后缀名`.keyx`的密钥文件。只用这个文件加密数据库的话，下次打开的时候就不需要输入密码了，只需要点一次鼠标即可。但是这样做的后果就是，如果别人使用你的电脑，同样也不需要输入密码即可查看你数据库中的所有账号信息。
 
@@ -46,13 +46,13 @@ KeePassXC 是一个开源免费的密码管理器，它拥有众多强大的功�
 > [!NOTE]
 > 如果你的设备支持 Windows Hello 的话，那么正常选择使用密码加密数据库即可，在设置中启用快速解锁，就可以快速使用指纹或者面部识别来解锁数据库了。这是目前最方便安全的方式，只要你的设备支持。
 >
-> ![快速解锁](https://s2.loli.net/2025/05/03/5q6CEBsLrgwuZPJ.png)
+> ![快速解锁](https://files.seeusercontent.com/2026/12/05/Ao0o/image.avif)
 
 ### 新建群组
 
 为了让密码配置井然有序，最好先根据用途为密码条目分组。右键点击根群组并选择新建群组，然后为群组分配一个名字，需要的话再添加备注和图标。分配好群组之后，就可以分门别类的存放密码，以后也便于查找和使用。
 
-![新建群组](https://s2.loli.net/2025/05/03/5DsmvUGrkTAESbQ.png)
+![新建群组](https://files.seeusercontent.com/2026/12/05/e1Rp/image.avif)
 
 ### 保存密码
 
@@ -71,13 +71,13 @@ KeePassXC 的首要功能就是保存密码。选择一个群组，然后点击�
 - 过期时间，指定密码的过期时间，一般情况下无需指定。当对密码安全有更高的要求时，可以指定过期时间，并在到期之后更改密码。
 - 备注，如果需要的话填写一些备注信息。
 
-![添加账号](https://s2.loli.net/2025/05/03/3Dqp4skO16XFNzU.png)
+![添加账号](https://files.seeusercontent.com/2026/12/05/v4nU/image.avif)
 
 ### 使用密码
 
 密码保存好之后，以后要怎么使用呢?很简单，打开 KeePassXC，找到你要使用的密码条目，右键点击条目，选择*复制用户名*和*复制密码*功能，就可以将用户名和密码粘贴到需要的地方了。你也可以使用快捷键或者工具栏图标(工具栏第三列的几个图标)来操作，默认的快捷键为*Ctrl+B*和*Ctrl+C*。
 
-![使用密码](https://s2.loli.net/2025/05/03/NBYd7acjSIb9Luw.png)
+![使用密码](https://files.seeusercontent.com/2026/12/05/9ghH/image.avif)
 
 很多软件支持访问剪贴板功能，为了防止因为复制粘贴密码而导致的密码意外泄露问题，KeePassXC 采用了超时机制，默认情况下经过 10 秒就会自动清空剪贴板，保护用户的密码安全。超时倒计时可以在软件的右下角状态栏看到。
 
@@ -87,11 +87,11 @@ KeePassXC 还有一个非常强大的自动填充功能，可以用来自动填�
 
 首先点击菜单栏*工具->设置*或者工具栏的齿轮图标，打开设置界面。选择*常规->自动输入*，为全局自动输入分配一个快捷键(如图中的*Ctrl+Alt+A*)，然后点击保存。默认情况下，每次执行自动输入之前，都会弹出对话框询问。你可以取消*总在执行自动输入前询问*前的对勾，这样如果数据库中只有一个匹配的条目，就会直接开始自动填充。当存在多个匹配的条目的时候，才会弹出对话框询问。
 
-![自动填充设置](https://s2.loli.net/2025/05/03/2Au1ylEJeLO5Hn7.png)
+![自动填充设置](https://files.seeusercontent.com/2026/12/05/1Dgl/image.avif)
 
 然后你还可以修改自动填充序列，有两种更改方式，第一种是在编辑条目的界面中找到自动填充的配置，为单个条目采用不同的输入序列配置。第二种是在群组上右键点击并选择*编辑群组*，这里更改的输入序列会应用到群组内的所有条目上。如果你想更改所有条目的输入序列，可以编辑根群组的配置。我使用的序列是`{CLEARFIELD}{USERNAME}{TAB}{CLEARFIELD}{PASSWORD}`，会先清除用户名和密码框已有的内容，再自动填充用户名和密码。你还可以在后面加上`{ENTER}`，这样就可以在自动填充之后直接回车登录。
 
-![自动填充序列](https://s2.loli.net/2025/05/03/re5Nulb1fKSH4xF.png)
+![自动填充序列](https://files.seeusercontent.com/2026/12/05/8omY/image.avif)
 
 如果你懒得改，也可以直接使用默认序列。默认序列为`{USERNAME}{TAB}{PASSWORD}{ENTER}`，含义是：当执行自动输入的时候，先输入用户名，再按 TAB 键切换到密码输入框，然后输入密码，再按回车确认。
 
@@ -100,7 +100,7 @@ KeePassXC 还有一个非常强大的自动填充功能，可以用来自动填�
 
 全部配置完成之后，就可以见证奇迹的时刻了。在要输入的程序界面，点击输入框，再按下刚刚设置的快捷键（例如`Ctrl+Alt+A`），就可以看到 KeePassXC 优雅的帮我们自动输入密码了。
 
-![KeePassXC-autofill](https://s2.loli.net/2025/05/03/OBGpbeAs7zoLFKh.gif)
+![KeePassXC-autofill](https://files.seeusercontent.com/2026/12/05/uF1y/keepassxc-autofill.avif)
 
 > [!WARNING]
 > 自动填充功能并不是在所有程序(如 QQ)中都能使用，只有那些支持通过剪贴板复制密码的程序才能够使用自动填充功能来输入密码。
@@ -113,7 +113,7 @@ KeePassXC 还有一个非常强大的自动填充功能，可以用来自动填�
 
 通过密码生成器就可以生成高强度的随机密码，然后保存到 KeePassXC 里或者是复制到其他程序中使用。密码文本框右边的两个按钮为*重新生成密码*和*复制到剪贴板*。如果对生成的密码不满意，还可以切换为高级界面，选择密码的长度和使用的字符类型。
 
-![密码生成器](https://s2.loli.net/2025/05/03/KBqPNQpxRfr4XWU.png)
+![密码生成器](https://files.seeusercontent.com/2026/12/05/i2Pl/image.avif)
 
 > [!WARNING]
 > 密码生成器没有历史保存功能，一旦关闭界面再打开，生成的密码即发生改变。所以如果需要多次复制同一个随机生成的密码，最好将其先保存为条目，不然很容易丢失刚刚生成的密码。
@@ -128,11 +128,11 @@ KeePassXC 还有一个非常强大的自动填充功能，可以用来自动填�
 
 然后通过工具栏的齿轮图标打开设置界面，启用*浏览器集成功能*，并在*为这些浏览器开启集成*下勾选要开启集成的浏览器。
 
-![浏览器集成](https://s2.loli.net/2025/05/03/67FSwjo5akRmMtp.png)
+![浏览器集成](https://files.seeusercontent.com/2026/12/05/5Qpl/image.avif)
 
 然后回到浏览器中，点击刚刚安装好的 KeePassXC 扩展，点击连接按钮，为浏览器输入一个名字。KeePassXC 变为绿色时，说明扩展已经和 KeePassXC 成功连接，以后在浏览器中填写密码的时候，就会弹出提示，询问是否保存到 KeePassXC 之中。
 
-![连接成功](https://s2.loli.net/2025/05/03/BtMoe2XTVFgIsb4.png)
+![连接成功](https://files.seeusercontent.com/2026/12/05/r9iG/image.avif)
 
 ### 关闭防截屏
 
@@ -140,7 +140,7 @@ KeePassXC 默认开启了防截屏功能，在截图、录屏、直播和远程�
 
 关闭方法很简单，启动 KeePassXC 的时候添加`--allow-screencapture`参数即可。你可以在桌面上找到 KeePassXC 的快捷方式，然后右键点击选择*属性*，在*目标*的最后面添加这个参数。如果 KeePassXC 的路径含有空格，前面的一部分会被双引号包裹起来，添加参数的时候要将光标放到双引号外面，然后输入空格再粘贴参数。
 
-![允许录屏](https://s2.loli.net/2025/05/03/VuPHWZM3NyzgrG2.png)
+![允许录屏](https://files.seeusercontent.com/2026/12/05/s2Lj/image.avif)
 
 ### 引用条目
 
@@ -148,7 +148,7 @@ KeePassXC 默认开启了防截屏功能，在截图、录屏、直播和远程�
 
 右击要复制的条目，然后点击*克隆条目*，在弹出的对话框中勾选*替换用户名和密码为引用*并点击确定按钮。然后按需修改克隆出来的条目，注意到它的用户名和密码都是引用，无需修改。然后修改条目的标题等就可以了。修改原条目的值，会自动变更所有的引用，非常方便。
 
-![克隆条目](https://s2.loli.net/2025/05/03/WrBXVGHlyqu1EAJ.png)
+![克隆条目](https://files.seeusercontent.com/2026/12/05/c9Hc/image.avif)
 
 ### TOTP
 
@@ -156,7 +156,7 @@ KeePassXC 默认开启了防截屏功能，在截图、录屏、直播和远程�
 
 在开启双因子验证的时候，网站通常会提供一个二维码或者是密钥。右击要添加 TOTP 的条目，选择*TOTP->设置 TOTP*，然后将从网站得到的密钥复制到*Secret 密钥*处，并点击确定。之后就可以从 KeePassXC 中获取 TOTP 验证码了。
 
-![TOTP](https://s2.loli.net/2025/05/03/CxZ9SEFfV2hyDrB.png)
+![TOTP](https://files.seeusercontent.com/2026/12/05/t7pC/image.avif)
 
 > [!WARNING]
 > TOTP 验证码基于时间产生，使用的时候需要保证系统的时间准确无误，否则产生不了正确的验证码。
@@ -169,7 +169,7 @@ KeePassXC 默认开启了防截屏功能，在截图、录屏、直播和远程�
 
 你甚至还可以在下面为账户添加附件，例如一些证件的图片等等。KeePassXC 都可以帮你保存起来。
 
-![高级属性](https://s2.loli.net/2025/05/03/bkq7MGWz9CJymns.png)
+![高级属性](https://files.seeusercontent.com/2026/12/05/5wGx/image.avif)
 
 ### 其他配置
 
@@ -177,15 +177,15 @@ KeePassXC 的配置项众多，可以根据需要开启。
 
 要优化 KeePassXC 的启动行为，可以选中*启动*分类下的*系统启动时自动启动 KeePassXC*和*解锁数据库后最小化窗口*。
 
-![自动启动](https://s2.loli.net/2025/05/03/4UlC9OpksKEjNGc.png)
+![自动启动](https://files.seeusercontent.com/2026/12/05/7wpV/image.avif)
 
 点击关闭按钮，KeePassXC 会自动退出。要让它驻留在系统托盘区域，可以启用*用户界面*下的*最小化而不是退出应用程序*和*显示任务栏图标*以及*将窗口最小化至任务栏*。
 
-![最小化](https://s2.loli.net/2025/05/03/kM4DFRSoaWLAlUv.png)
+![最小化](https://files.seeusercontent.com/2026/12/05/Qlv1/image.avif)
 
 如果你的系统支持 Windows Hello 或 Touch ID 功能，可以启用快速解锁，下次解锁数据库的时候可以通过指纹解锁或者面容解锁，无需输入密码。
 
-![快速解锁](https://s2.loli.net/2025/05/03/5q6CEBsLrgwuZPJ.png)
+![快速解锁](https://files.seeusercontent.com/2026/12/05/Ao0o/image.avif)
 
 ### 以管理员权限自启
 

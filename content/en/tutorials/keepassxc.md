@@ -23,23 +23,23 @@ Open the KeePassXC software, and you should see a similar interface. Before usin
 
 Click the "New Database" button in the interface to open the dialog. First, give your database a name — there are no strict requirements, just name it as you like.
 
-![Create Database](https://s2.loli.net/2025/05/30/IqeiAsGWOv4mKYp.png)
+![Create Database](https://files.seeusercontent.com/2026/12/05/oK3l/20250530040413.avif)
 
 Next, you need to set the database format and encryption settings. The default configuration is optimal, so you don't need to change anything here. Unless you have special requirements, the default decryption time of 1 second is sufficient. A longer decryption time uses more transformation rounds, making the database more secure, but it will also take longer to open and save.
 
-![Encryption Settings](https://s2.loli.net/2025/05/30/Oy6MzDm2nkhBAPb.png)
+![Encryption Settings](https://files.seeusercontent.com/2026/12/05/3Uyh/20250530040524.avif)
 
 If you're interested, you can click "Advanced Settings" to modify the encryption algorithm and transformation rounds yourself. Different configurations require different amounts of time. After configuring, don't forget to click the "Benchmark 1 Second Delay" button to calculate the number of rounds needed for a 1-second delay based on your pc specs and device performance.
 
-![Advanced Settings](https://s2.loli.net/2025/05/30/a6Fvg32dyM5sCKG.png)
+![Advanced Settings](https://files.seeusercontent.com/2026/12/05/p1Mp/20250530040616.avif)
 
 Finally, you need to set a password for the database. Every time you use KeePassXC, you must enter this password to open the database. **If you forget the password, you will permanently lose access to the database, so be sure to remember it!**
 
-![Password Setup](https://s2.loli.net/2025/05/30/iDJ9KQB5YFUonLd.png)
+![Password Setup](https://files.seeusercontent.com/2026/12/05/Yi3b/20250530040704.avif)
 
 If you are sure that no one else uses your computer and you don't want to enter a password every time you open KeePassXC, you can use a "lazy" method, but this will reduce security. This method is to use only a key file to encrypt the database. In the password setup dialog, select "Add Additional Protection," choose "Add Key File," then click "Generate" to create a key file with the `.keyx` extension. If you use only this file to encrypt the database, you won't need to enter a password next time — just click once. However, if someone else uses your computer, they can also access all your account information without a password.
 
-![Key File](https://s2.loli.net/2025/05/30/D426BgN7tmZIUpk.png)
+![Key File](https://files.seeusercontent.com/2026/12/05/mj5I/20250530041221.avif)
 
 Of course, for greater security, you can use both a password and a key file to encrypt the database. In this case, losing either one will make your database permanently inaccessible. So, regardless of the method, I recommend making backups — never put all your eggs in one basket.
 
@@ -48,17 +48,17 @@ After setting the password or key file, click Finish button. A dialog will pop u
 > [!NOTE]
 > If your device supports Windows Hello, just use a password to encrypt the database and enable Quick Unlock in the settings. You can then quickly unlock the database using fingerprint or facial recognition. This is currently the most convenient and secure method, as long as your device supports it.
 >
-> ![Quick Unlock](https://s2.loli.net/2025/05/30/x9t7HFgEeAVusvo.png)
+> ![Quick Unlock](https://files.seeusercontent.com/2026/12/05/dXx4/20250530040931.avif)
 
 ### Create Groups
 
 To keep your passwords organized, it's best to group them by purpose. Right-click the root group and select "New Group," then assign a name, and add notes or an icon if needed. Once groups are set up, you can categorize your passwords for easier management and retrieval.
 
-![Create Group](https://s2.loli.net/2025/05/30/UxikLYsguqStleP.png)
+![Create Group](https://files.seeusercontent.com/2026/12/05/b5Qg/20250530041417.avif)
 
-![Group Name](https://s2.loli.net/2025/05/30/5gjhN9SP63Lf7Mi.png)
+![Group Name](https://files.seeusercontent.com/2026/12/05/q6fL/20250530041610.avif)
 
-![Created Group](https://s2.loli.net/2025/05/30/Mn4ABaicLNsu5QV.png)
+![Created Group](https://files.seeusercontent.com/2026/12/05/6pTj/20250530041655.avif)
 
 ### Save Passwords
 
@@ -77,13 +77,13 @@ Fill in the password details as follows:
 - Expiry Date: Set a password expiry date if needed. Usually not required unless you have higher security needs.
 - Notes: Add any additional notes if necessary.
 
-![Add Account](https://s2.loli.net/2025/05/30/SICLOfzreaZg8cM.png)
+![Add Account](https://files.seeusercontent.com/2026/12/05/we9B/20250530042351.avif)
 
 ### Using Passwords
 
 After saving passwords, how do you use them? It's simple: open KeePassXC, find the entry you need, right-click it, and select _Copy Username_ or _Copy Password_ to paste them where needed. You can also use keyboard shortcuts or toolbar icons (the third group of icons in the toolbar). The default shortcuts are _Ctrl+B_ and _Ctrl+C_.
 
-![Use Password](https://s2.loli.net/2025/05/30/vEotZQujkK69LGz.png)
+![Use Password](https://files.seeusercontent.com/2026/12/05/Kw0l/20250530042630.avif)
 
 Many programs can access the clipboard. To prevent accidental password leaks from copying and pasting, KeePassXC uses a timeout mechanism. By default, the clipboard is cleared after 10 seconds to protect your passwords. You can see the countdown in the status bar at the bottom right.
 
@@ -93,11 +93,11 @@ KeePassXC also has a powerful auto-type feature for automatically filling in use
 
 First, open the settings via _Tools → Settings_ or the gear icon in the toolbar. Go to _General → Auto-Type_, assign a global auto-type shortcut (e.g., _Ctrl+Alt+A_), and click Save. By default, a dialog will pop up before each auto-type. You can uncheck _Always ask before performing auto-type_ in settings so that if only one matching entry exists, auto-type will start immediately. If there are multiple matches, the dialog will appear.
 
-![Auto Type Settings](https://s2.loli.net/2025/05/30/7yIxjMr3c1wCRb2.png)
+![Auto Type Settings](https://files.seeusercontent.com/2026/12/05/bK9i/20250530042732.avif)
 
 You can also modify the auto-type sequence in two ways: in the entry editor for individual entries, or by right-clicking a group and selecting _Edit Group_ to apply a sequence to all entries in that group. To change the sequence for all entries, edit the root group's settings. My sequence is `{CLEARFIELD}{USERNAME}{TAB}{CLEARFIELD}{PASSWORD}`, which clears the username and password fields before auto-typing. You can also add `{ENTER}` at the end to submit the form after auto-type.
 
-![Auto-Type Sequence](https://s2.loli.net/2025/05/30/z2i9DKojTkHFfGw.png)
+![Auto-Type Sequence](https://files.seeusercontent.com/2026/12/05/3mnQ/20250530042918.avif)
 
 If you don't want to change it, you can use the default sequence: `{USERNAME}{TAB}{PASSWORD}{ENTER}`. This means: enter the username, press TAB to switch to the password field, enter the password, and press Enter to confirm.
 
@@ -106,7 +106,7 @@ If you don't want to change it, you can use the default sequence: `{USERNAME}{TA
 
 After everything is set up, it's time to witness the magic! In the target program, click the input field, then press the shortcut you set (e.g., `Ctrl+Alt+A`), and KeePassXC will elegantly auto-type your password!
 
-![KeepassXC Auto Fill](https://s2.loli.net/2025/05/30/4oCPGfUikTuNKWm.gif)
+![KeepassXC Auto Fill](https://files.seeusercontent.com/2026/12/05/xc6B/gif.avif)
 
 > [!WARNING]
 > Auto-type does not work in all programs (such as QQ); only those that support clipboard pasting can use auto-type.
@@ -119,7 +119,7 @@ Click _Tools → Password Generator_ in the menu or the fourth square icon in th
 
 The password generator can create strong random passwords, which you can save in KeePassXC or copy elsewhere. The two buttons next to the password field are _Regenerate Password_ and _Copy to Clipboard_. If you're not satisfied with the generated password, use controls below to change the length and character types.
 
-![Password Generator](https://s2.loli.net/2025/05/30/FOl3dQxn8UbWtuv.png)
+![Password Generator](https://files.seeusercontent.com/2026/12/05/eQx7/20250530043958.avif)
 
 > [!WARNING]
 > The password generator does not save history. Once you close the window and reopen it, the generated password will change. If you need to copy the same password multiple times, save it as an entry first to avoid losing it.
@@ -134,7 +134,7 @@ First, install the browser extension from the [Chrome Web Store](https://chrome.
 
 Then, open the settings via the gear icon in the toolbar, enable _Browser Integration_, and check the browsers you want to integrate under _Enable integration for these browsers_.
 
-![Browser Integration](https://s2.loli.net/2025/05/30/hL3REoexkPNOFv9.png)
+![Browser Integration](https://files.seeusercontent.com/2026/12/05/g2yW/20250530044118.avif)
 
 Go back to your browser, click the newly installed KeePassXC extension, and click Connect. Enter a name for the browser. When KeePassXC turns green, the extension is successfully connected. Now, when you fill in passwords in the browser, you'll be prompted to save them to KeePassXC.
 
@@ -144,7 +144,7 @@ KeePassXC enables screen capture protection by default. When taking screenshots,
 
 To disable it, simply start KeePassXC with the `--allow-screencapture` parameter. Find the KeePassXC shortcut on your desktop, right-click and select _Properties_, and add the parameter at the end of the _Target_ field. If the path contains spaces, the path will be in quotes — make sure to add the parameter outside the quotes, after a space.
 
-![Allow Screen Capture](https://s2.loli.net/2025/05/03/VuPHWZM3NyzgrG2.png)
+![Allow Screen Capture](https://files.seeusercontent.com/2026/12/05/s2Lj/image.avif)
 
 ### Reference Entries
 
@@ -152,7 +152,7 @@ Sometimes you need to use the same username or password in multiple URLs or prog
 
 Right-click the entry you want to copy, then click _Clone Entry_. In the dialog, check _Replace username and password with references_ and click OK. Modify the cloned entry as needed; note that its username and password are references and don't need to be changed. Changing the original entry will automatically update all references.
 
-![Clone Entry](https://s2.loli.net/2025/05/30/TvBxrlKMbc5U97o.png)
+![Clone Entry](https://files.seeusercontent.com/2026/12/05/yOf4/20250530044516.avif)
 
 ### TOTP
 
@@ -171,7 +171,7 @@ When editing an entry, select the _Advanced_ tab on the left to access more deta
 
 You can even add attachments, such as images of documents in the entry. KeePassXC can save them for you.
 
-![Advanced Attributes](https://s2.loli.net/2025/05/30/LIwpTf8itGYnBNb.png)
+![Advanced Attributes](https://files.seeusercontent.com/2026/12/05/Lmw1/20250530045702.avif)
 
 ### Other Settings
 
@@ -179,15 +179,15 @@ KeePassXC has many configuration options you can enable as needed.
 
 To optimize startup behavior, select _Startup_ and enable _Automatically launch KeePassXC at system startup_ and _Minimize window after unlocking database_.
 
-![Auto Start](https://s2.loli.net/2025/05/30/uP3XytiA1ckRlJH.png)
+![Auto Start](https://files.seeusercontent.com/2026/12/05/f4Ky/20250530045855.avif)
 
 Clicking the close button will exit KeePassXC by default. To keep it in the system tray, enable _Minimize instead of app exit_, _Show system tray icon_, and _Hide windows to system tray when minimized_ under _User Interface_.
 
-![Minimize](https://s2.loli.net/2025/05/30/I8RMhPu1n7C9zo5.png)
+![Minimize](https://files.seeusercontent.com/2026/12/05/Svz2/20250530050134.avif)
 
 If your system supports Windows Hello or Touch ID, you can enable Quick Unlock. Next time you unlock the database, you can use fingerprint or facial recognition instead of entering a password.
 
-![Quick Unlock](https://s2.loli.net/2025/05/30/x9t7HFgEeAVusvo.png)
+![Quick Unlock](https://files.seeusercontent.com/2026/12/05/dXx4/20250530040931.avif)
 
 ### Run as Administrator at Startup
 

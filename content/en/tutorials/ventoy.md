@@ -17,7 +17,7 @@ Is there any tool that can get this job done once and for all, thus bidding fare
 
 Although Ventoy can also be downloaded from its [official website](https://www.ventoy.net), the speed is very slow. It is recommended to download it through the [Github link](https://github.com/ventoy/Ventoy/releases). When downloading, choose the proper compressed package for you system(I think for most people the choice would be windows).
 
-![Download](https://s2.loli.net/2025/05/08/qgxGOlUksHSDpWE.png)
+![Download](https://files.seeusercontent.com/2026/12/05/1Mtu/20250508000813.avif)
 
 After the download is completed, extract the file. Locate _Ventoy2Disk.exe_, and you can launch the Ventoy main program.
 
@@ -29,7 +29,7 @@ When you open Ventoy, you should see an interface similar to the following figur
 - The device section lists the current USB drive devices. If they are not displayed, you can unplug and replug the USB drive, and then click the refresh button on the right to check.
 - The section below the device lists the current local Ventoy version and the Ventoy version installed in the USB drive. If you have downloaded a new version of Ventoy, you can click the _Upgrade Button_ below to update the version in the USB drive.
 
-![ventoy](https://s2.loli.net/2025/05/08/P3b5R1QFnxsCWKc.png)
+![ventoy](https://files.seeusercontent.com/2026/12/05/4aVi/20250508001005.avif)
 
 ## Getting Started
 
