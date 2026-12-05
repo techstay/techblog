@@ -11,6 +11,7 @@
 The repository is configured in co-located mode with both Git and **Jujutsu (`jj`)** (`--colocate`). Both `git` and `jj` commands can be used seamlessly.
 
 ### General Commit Conventions
+- **Commit promptly after meaningful changes**: Always commit meaningful changes once completed and verified (e.g., via `jj describe` and `jj new`), rather than leaving them uncommitted in the working copy; Jujutsu makes squashing, absorbing, or reorganizing commits later effortless.
 - Use meaningful one-line messages; for complex updates, use multiple lines to detail changes.
 - Prefix commit messages with standard Gitmoji / Conventional Commits (e.g., `✨ feat: ...`, `📝 docs: ...`, `🐛 fix: ...`, `🔥 remove: ...`, `chore: ...`).
 - Keep atomic commits: standalone articles, theme updates, and configuration adjustments should have separate commits.
