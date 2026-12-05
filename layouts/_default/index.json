@@ -2,7 +2,7 @@
 {{- range .Site.RegularPages -}}
   {{- if not .Params.excludeFromSearch -}}
     {{- $section := .Site.GetPage "section" .Section -}}
-    {{- $plain := .Plain | truncate 4000 -}}
+    {{- $plain := .Plain | truncate 2500 -}}
     {{- $summary := .Summary | plainify | htmlUnescape | truncate 300 -}}
     {{- $item := dict
       "objectID" .RelPermalink
