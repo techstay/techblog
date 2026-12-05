@@ -2,18 +2,31 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "type": "npm",
-      "script": "docs:update",
+      "label": "hugo: server",
+      "type": "shell",
+      "command": "hugo server -D --disableFastRender",
+      "isBackground": true,
       "problemMatcher": [],
-      "label": "npm: docs:update",
-      "detail": "pnpm dlx vp-update"
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "Start local Hugo development server (with drafts)"
     },
     {
-      "type": "npm",
-      "script": "docs:dev",
+      "label": "hugo: build",
+      "type": "shell",
+      "command": "hugo --gc --minify",
       "problemMatcher": [],
-      "label": "npm: docs:dev",
-      "detail": "vuepress dev src"
+      "group": "build",
+      "detail": "Build production static site into public/"
+    },
+    {
+      "label": "hugo: update theme",
+      "type": "shell",
+      "command": "git submodule update --remote themes/blowfish",
+      "problemMatcher": [],
+      "detail": "Update Blowfish theme submodule to latest remote commit"
     }
   ]
 }
