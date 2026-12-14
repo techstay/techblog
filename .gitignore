@@ -16,3 +16,8 @@ node_modules/
 
 .vercel
 .env*
+
+scripts/.env
+output/
+
+/themes/hugo-theme-keystack/

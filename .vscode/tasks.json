@@ -5,8 +5,13 @@
       "label": "hugo: server",
       "type": "shell",
       "command": "hugo server -D --disableFastRender",
-      "isBackground": true,
       "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
       "group": {
         "kind": "build",
         "isDefault": true
@@ -18,6 +23,10 @@
       "type": "shell",
       "command": "hugo --gc --minify",
       "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
       "group": "build",
       "detail": "Build production static site into public/"
     },
