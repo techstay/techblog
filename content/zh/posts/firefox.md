@@ -1,7 +1,4 @@
 ---
-aliases:
-  - /tutorials/firefox/
-  - /zh/tutorials/firefox/
 title: 火狐浏览器使用教程
 description: "在 Firefox 里打开垂直标签页，让书签和搜索结果默认在新标签页打开。文中还介绍了如何找到浏览器配置目录、复制 Firefox-WinUI 主题文件并调整界面外观。"
 date: 2025-11-19

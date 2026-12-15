@@ -1,7 +1,4 @@
 ---
-aliases:
-  - /tutorials/context-menu-for-windows11/
-  - /zh/tutorials/context-menu-for-windows11/
 title: 用 ContextMenuForWindows11 修改右键菜单
 description: "想保留 Windows 11 的新版右键菜单，又不想每次都点「显示更多选项」？用 ContextMenuForWindows11 添加常用程序，逐项填写菜单标题、启动路径、参数和图标。"
 date: 2025-06-04

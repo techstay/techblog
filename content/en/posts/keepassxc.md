@@ -1,6 +1,4 @@
 ---
-aliases:
-  - /tutorials/keepassxc/
 title: KeePassXC Password Manager
 description: "Create a KeePassXC database, organize logins and generate passwords. Set up browser integration, Auto-Type, entry references and TOTP codes."
 date: 2022-12-26

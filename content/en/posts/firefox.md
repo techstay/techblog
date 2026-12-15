@@ -1,6 +1,4 @@
 ---
-aliases:
-  - /tutorials/firefox/
 title: Firefox Browser Guide
 description: "Set Firefox to open bookmarks and searches in new tabs, switch to vertical tabs, then install Firefox-WinUI in your profile and adjust the theme."
 date: 2025-11-19

@@ -1,7 +1,4 @@
 ---
-aliases:
-  - /tutorials/ventoy/
-  - /zh/tutorials/ventoy/
 title: 使用 ventoy 制作万能启动 U 盘
 description: "用 Ventoy 把一个 U 盘做成多系统启动盘，直接复制多个 ISO 镜像，开机时再从菜单选择要启动的系统。文中还整理了系统镜像的下载渠道、PE 工具和校验镜像的方法。"
 date: 2022-12-11

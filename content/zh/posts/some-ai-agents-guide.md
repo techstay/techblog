@@ -1,7 +1,4 @@
 ---
-aliases:
-  - /tutorials/some-ai-agents-guide/
-  - /zh/tutorials/some-ai-agents-guide/
 title: 一些 AI 智能体的使用教程
 description: "我用 GLM Coding Plan 尝试了几款命令行 AI 编程助手，记录了 Claude Code、OpenCode、Factory Droid 和 Crush 的安装过程、模型配置，以及给 Claude Code 添加技能的方法。"
 date: 2026-01-14

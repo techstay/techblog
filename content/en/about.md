@@ -1,6 +1,4 @@
 ---
-aliases:
-  - /intro/
 title: About
 date: 2020-04-22
 lightgallery: false

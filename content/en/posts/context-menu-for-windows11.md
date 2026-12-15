@@ -1,6 +1,4 @@
 ---
-aliases:
-  - /tutorials/context-menu-for-windows11/
 title: ContextMenuForWindows11
 description: "Add a shortcut to the Windows 11 context menu with ContextMenuForWindows11. Set the menu label, executable path, arguments and icon for your app."
 date: 2025-06-04

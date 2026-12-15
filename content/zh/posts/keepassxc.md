@@ -1,7 +1,4 @@
 ---
-aliases:
-  - /tutorials/keepassxc/
-  - /zh/tutorials/keepassxc/
 title: KeePassXC 密码管理器
 description: "从创建第一个 KeePassXC 密码数据库开始，用群组整理账号，生成随机密码并在浏览器里自动填充。进阶部分介绍怎样引用已有条目、添加自定义属性和设置 TOTP 动态验证码。"
 date: 2022-12-26

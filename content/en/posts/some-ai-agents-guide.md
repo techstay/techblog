@@ -1,6 +1,4 @@
 ---
-aliases:
-  - /tutorials/some-ai-agents-guide/
 title: A Tutorial on Using Some AI Agents
 description: "Follow my setup notes for Claude Code, OpenCode, Factory Droid and Crush, including model configuration with GLM Coding Plan and Claude Code skills."
 date: 2026-01-14

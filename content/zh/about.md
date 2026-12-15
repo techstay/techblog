@@ -1,7 +1,4 @@
 ---
-aliases:
-  - /intro/
-  - /zh/intro/
 title: 关于
 date: 2020-04-22
 lightgallery: false

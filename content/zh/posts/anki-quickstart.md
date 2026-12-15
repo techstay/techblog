@@ -1,7 +1,4 @@
 ---
-aliases:
-  - /tutorials/anki-quickstart/
-  - /zh/tutorials/anki-quickstart/
 title: 记词软件 anki 入门
 description: "用 Anki 背日语单词，从社区下载现成牌组，参考 anki-jlpt-decks 调整牌组设置。跟着例子走一遍看卡、回忆和评分的过程，再用插件和多端同步把学习记录带到手机上。"
 date: 2025-08-14

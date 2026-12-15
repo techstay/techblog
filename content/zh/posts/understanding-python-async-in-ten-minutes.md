@@ -1,6 +1,4 @@
 ---
-aliases:
-  - /zh/posts/understanding-python-async-in-ten-minutes/
 title: 10 分钟学会 python 异步
 description: "为什么在 Python 里写了 async 和 await，两个任务还是依次执行？用计时示例比较顺序执行和并发运行，再看 asyncio.gather 与 TaskGroup 遇到异常时如何处理其他任务。"
 date: 2025-05-09

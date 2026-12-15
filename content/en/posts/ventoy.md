@@ -1,6 +1,4 @@
 ---
-aliases:
-  - /tutorials/ventoy/
 title: Using Ventoy to Create a Universal Bootable USB Drive
 description: "Install Ventoy on a USB drive, copy multiple ISO files to it and choose an image at boot. Find operating system downloads and verify the images."
 date: 2022-12-11

@@ -1,6 +1,4 @@
 ---
-aliases:
-  - /zh/posts/things-to-do-after-installing-fedora-42/
 title: 安装 Fedora 42 之后要做的几件事
 description: "装好 Fedora 42 后，我先更新系统、配置 NVIDIA 驱动、修改主机名并调整开机速度，再用 GNOME Shell 扩展、WhiteSur 主题和图标定制桌面，最后整理启动菜单和终端。"
 date: 2025-05-31
