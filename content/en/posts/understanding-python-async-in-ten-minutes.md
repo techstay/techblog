@@ -1,5 +1,5 @@
 ---
-title: Understanding Python Asynchronous Programming in 10 Minutes
+title: Understanding Python Async in 10 Minutes
 description: "Why do two awaited Python coroutines still run in sequence? Compare timings and see how asyncio.gather and TaskGroup handle failures in concurrent tasks."
 date: 2025-05-09
 categories: [programming]
@@ -9,32 +9,32 @@ lightgallery: false
 comment: true
 ---
 
-Today, I'll introduce how to use asynchronous programming in Python. This article focuses on the usage of asynchronous programming, so it won't delve too much into underlying concepts.
+In this post, we'll look at how to use asynchronous programming in Python. The focus is on practical usage rather than diving deep into low-level internals.
 
-## Brief Introduction to Concepts
+## Key Concepts
 
-- **Coroutine**: A special function marked with `async` that can execute code asynchronously.
-- **Event Loop**: The core of Python asynchronous programming, responsible for scheduling coroutines.
+- **Coroutine**: A special function defined with `async def` that can be paused and resumed asynchronously.
+- **Event loop**: The core of Python's `asyncio` runtime, responsible for scheduling and driving coroutines.
 - **Future**: A low-level object representing the eventual result of an asynchronous operation.
-- **Task**: A wrapper for Future that can encapsulate coroutines and supports operations like cancellation.
+- **Task**: A wrapper around a coroutine (and a subclass of `Future`) that lets the event loop schedule it and supports operations like cancellation.
 
-We all know that in operating systems, creating and switching processes and threads is very resource-intensive, making it prone to performance bottlenecks under high loads. Coroutines, on the other hand, are smaller execution units defined within the program. Since they don't involve the overhead of process and thread context switching, coroutines are much lighter. We can easily create and run thousands of coroutines in a program—something that would be impossible with processes and threads.
+Creating and context-switching OS processes or threads is relatively expensive and can become a bottleneck under high load. Coroutines are much smaller execution units managed inside the program itself. Because they avoid OS-level context switching, they are extremely lightweight—you can easily run thousands or tens of thousands of coroutines at once, which is impractical with threads or processes.
 
-Although coroutines may sound magical, they are actually not much different from ordinary functions. The only difference is that Python coroutines run on an event loop, which gives them their magical concurrency capabilities. When we execute a regular function, if it takes 1 second to complete, all subsequent code must wait for the current function to finish before continuing—the entire program execution is a straight line. However, when we execute a coroutine on an event loop, if the current coroutine needs to wait for 1 second, the event loop will pause executing this coroutine and immediately look for the next executable coroutine. After 1 second, it will return to continue executing the paused coroutine. The entire program execution resembles a circular pipeline, looping back and forth—hence the name "event loop."
+Despite sounding mysterious, a coroutine is not all that different from a regular function. What gives Python coroutines their concurrency is the event loop. When a normal function waits for 1 second, everything after it must wait too—execution moves in a straight line. When a coroutine running on an event loop has to wait for 1 second, the event loop pauses it, picks up another ready coroutine, and returns to the first one once the second has elapsed. Execution keeps cycling through ready work, which is why it's called an event loop.
 
-It's important to note that an event loop is a form of pseudo-concurrency, not true concurrent execution. If you're performing I/O-intensive tasks, such as network connections or data read/write operations, the CPU is essentially idle, waiting for external data input. During this time, the event loop can use the CPU's idle time to execute the next task. However, if you're performing CPU-intensive tasks, such as file compression, the CPU is fully occupied, leaving no room for the event loop to execute the next task. Therefore, if you need to perform multiple CPU-intensive tasks simultaneously, the only solution is to create multiple processes or threads to leverage the CPU's multi-core capabilities for true concurrency.
+Keep in mind that an event loop provides single-threaded **concurrency**, not multi-core **parallelism**. For I/O-bound work such as network requests or disk reads, the CPU spends most of its time waiting on external data, so the event loop can use that idle time to advance other tasks. For CPU-bound work such as file compression, the CPU stays busy the entire time and the event loop has no room to switch to other tasks. To speed up multiple CPU-bound tasks at the same time in standard CPython, you typically need multiple processes (or Python 3.13+'s experimental free-threaded mode) to take advantage of multiple CPU cores.
 
-## Executing Asynchronous Code
+## Running Async Code
 
-There are a few key points to remember when using coroutines:
+There are three basic rules when working with coroutines:
 
-1. If a function is marked with the `async` keyword, it becomes a coroutine.
-2. Directly calling a coroutine only returns the coroutine object—it doesn't execute the coroutine. To execute the coroutine and get its result, you need to `await` it.
-3. `await` cannot be used directly in regular functions; it can only be called within coroutines.
+1. Marking a function with `async def` turns it into a coroutine function.
+2. Calling a coroutine function returns a coroutine object without executing its body. To run it and get the result, you must `await` it.
+3. `await` cannot be used inside a regular function; it is only valid inside a coroutine.
 
-You might wonder: if we use coroutines in a program, then to call a coroutine, the parent function must also be marked as `async`. This would propagate upward layer by layer until the main function itself becomes a coroutine. So how do we run the main function? The answer is to use `asyncio.run`. This function creates an event loop and executes the coroutine within it. In fact, the most common—and correct—use of `run` is to execute the main coroutine.
+Naturally, calling a coroutine requires its caller to also be `async`, bubbling all the way up to your top-level `main()` function. So how do you kick off `main()`? With `asyncio.run()`, which creates an event loop, runs the coroutine to completion, and cleans up the loop. Running your `main` coroutine is the standard and intended way to use `asyncio.run()`.
 
-You might think: can we just use `run` to call coroutines directly, so that parent functions don't need to be marked as `async`? While this is technically possible, `run` itself manages the lifecycle of the event loop. Instead of frequently creating and destroying event loops by calling `run` multiple times, it's better to place the main coroutine inside it. The `run` function is designed specifically to execute non-blocking program entry points.
+You might wonder whether you can call `asyncio.run()` repeatedly from synchronous code to avoid marking callers as `async`. Technically you can, but `asyncio.run()` manages the full lifecycle of an event loop. Rather than repeatedly creating and tearing down event loops, it is much better to pass a single entry-point coroutine to `asyncio.run()`.
 
 ```py
 import asyncio
@@ -57,9 +57,9 @@ if __name__ == "__main__":
 
 ## Concurrency
 
-### Concurrent Code Example
+### Comparing Execution Patterns
 
-First, let's look at the following code example. This example demonstrates several ways to run coroutines. When executing this example, you'll notice that the `async_sequential_tasks()` coroutine takes a total of 2 seconds, the same as the sequentially executed version. Aren't coroutines supposed to run concurrently? What's going on here?
+Let's start with a benchmark example (make sure to install `loguru` before running it) that compares several ways of executing tasks. When you run it, notice that `async_sequential_tasks()` still takes 2 seconds—the exact same time as the synchronous version. Aren't coroutines supposed to run concurrently? Why didn't they?
 
 ```py
 import asyncio
@@ -150,33 +150,55 @@ if __name__ == "__main__":
 # 23:32:37.571 | INFO     | __main__:async_wrapper:32 - parallel_tasks_using_task_group used: 1.5020 seconds.
 ```
 
-The reason is actually quite simple: `await` blocks the execution of the code until the coroutine completes and returns a result. So, if you `await` two coroutines in the usual way, the effect is the same as executing the two functions sequentially. To make coroutines run concurrently, you need a specific method to run them.
+The reason is straightforward: `await` suspends the current coroutine, yields control back to the event loop, and does not resume until the awaited coroutine finishes. If you `await` two coroutines one after another, the second one doesn't even start until the first one completes—making them effectively sequential. To run coroutines concurrently, you need to schedule them together.
 
-### gather
+### `gather`
 
-`asyncio.gather` is a function that can run multiple coroutines concurrently and retrieve their return values. If the `return_exceptions=True` parameter is specified, and one of the coroutines raises an exception, the `gather` function will not directly throw the exception but will continue running and wrap the exception in the return value list. When you `await` the `gather` function, it will only return after all the passed coroutines have completed execution.
+`asyncio.gather()` runs multiple coroutines concurrently and collects their return values. When `return_exceptions=True` is passed, an exception raised by one coroutine won't immediately abort the rest; instead, the exception object is returned in the results list alongside normal values. Awaiting `gather()` waits until all passed coroutines have finished.
 
-If you want to execute multiple coroutines simultaneously and don't want an exception in one coroutine to affect the normal execution of others, then choose the `gather` function.
+Choose `gather()` when you want to run multiple coroutines concurrently and let the remaining ones keep going even if one fails.
 
-### Task Groups
+### `TaskGroup`
 
-Python 3.11 also provides a new way to execute coroutines: task groups, which is the method demonstrated in the code above. Task groups offer a modern approach to managing the execution of multiple tasks. Tasks added to a task group start running immediately without needing to `await`. The `async with` block will end once all tasks have completed. You can still submit tasks to the task group before the last task finishes, but once the task group ends, you cannot. At this point, calling the `result()` function of a task will retrieve its return value. If any task raises an exception, other tasks will be canceled, and the task group will raise an `ExceptionGroup` or `BaseExceptionGroup` exception, which wraps the exceptions thrown by the tasks.
+Python 3.11 introduced `asyncio.TaskGroup`, shown in the example above. It brings modern structured concurrency to Python: tasks added via `tg.create_task()` are scheduled immediately without awaiting them one by one, and the `async with` block exits only after every task has finished. You can keep adding new tasks to the group until the last task completes, and retrieve each result afterward with `task.result()`. If any task raises an exception, the remaining tasks are automatically cancelled and the group raises an `ExceptionGroup` (or `BaseExceptionGroup`) wrapping the failure(s).
 
-If you want to execute multiple coroutines simultaneously and have all coroutines stop if any one raises an exception, use a task group. If you need to create a single task, you can directly use the `asyncio.create_task` function. If you need to create multiple related tasks, using a task group is more appropriate.
+Use `TaskGroup` when you want related tasks to fail fast together—if one breaks, cancel the rest. For a single background task, `asyncio.create_task()` is enough; for a group of related tasks, `TaskGroup` is usually the cleaner choice.
 
-Why do we need tasks in addition to coroutines? After all, tasks seem to just wrap coroutines. This is indeed necessary because coroutines are just the basic units of execution. For more advanced operations, such as cancellation, tasks are essential. In fact, besides coroutines and tasks, there is also a lower-level object called Future, which is related to asynchronous operations, and tasks actually inherit from Future. However, Future is a low-level object that we don't usually need to use. Coroutines, tasks, and Future are all awaitable objects and can be used with `await`.
+Why do we need `Task` in addition to coroutines if a task just wraps a coroutine? Because a coroutine is only the basic unit of execution. Higher-level operations like concurrent scheduling, status checks, and cancellation require a `Task`. Underneath both sits `Future` (`Task` inherits from `Future`), though `Future` is a low-level primitive you rarely need directly. Coroutines, Tasks, and Futures are all *awaitables* and can be used with `await`.
 
-### Blocking IO
+### Blocking I/O
 
-The `asyncio` library can only be used to asynchronously execute non-blocking IO operations, specifically those libraries that explicitly support asynchronous operations, such as `httpx`. Traditional libraries like `requests` only support synchronous, blocking IO. In such cases, you can use the `asyncio.to_thread` function to run blocking IO operations in another thread, avoiding blocking the current event loop. Due to the existence of the GIL, `to_thread` can only handle IO-bound tasks. However, on Python implementations like PyPy that do not have a GIL, this limitation does not apply.
+`asyncio` only runs non-blocking I/O asynchronously—meaning libraries explicitly designed for async, such as `httpx`. Traditional synchronous libraries like `requests` perform blocking I/O. To avoid stalling the event loop when calling blocking code, offload it to a worker thread with `asyncio.to_thread()`. Because standard CPython has the GIL, `to_thread()` is primarily suited for I/O-bound work; Python implementations without a GIL (such as Jython or IronPython) or Python 3.13+ free-threaded builds do not have this limitation.
 
-The following code uses `time.sleep` to simulate blocking IO. This function pauses the current thread, so it must be run in another thread via `to_thread`. You might notice other examples using `asyncio.sleep` to simulate long-running tasks. `asyncio.sleep` supports asynchronous operations, so it does not block the event loop.
+In the example below, `time.sleep()` simulates blocking I/O that pauses the entire OS thread, so we wrap it with `to_thread()`. By contrast, `asyncio.sleep()` is non-blocking and yields cleanly to the event loop.
+
+```py
+import asyncio
+import time
+
+from loguru import logger
+
+
+def blocking_io(n: int):
+    time.sleep(1)
+    return 42 + n
+
+
+async def main():
+    logger.info("task started")
+    result = await asyncio.to_thread(blocking_io, 42)
+    logger.info(result)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
 
 ## Exception Handling
 
-### Exception Handling Code Example
+### Exception Handling Example
 
-As usual, here we use a piece of code to demonstrate how to handle asynchronous exceptions. Since task cancellation and timeouts also throw exceptions, we might as well cover them here together.
+Since timeouts and task cancellations also surface as exceptions in `asyncio`, let's walk through all of them in a single example.
 
 ```py
 import asyncio
@@ -229,9 +251,9 @@ async def task_group_with_exceptions():
         async with asyncio.TaskGroup() as tg:
             for i in range(5):
                 tg.create_task(number_task(i))
-    except BaseExceptionGroup as e:
-        logger.error(e)
-        logger.error(e.exceptions)
+    except* ValueError as eg:
+        logger.error(eg)
+        logger.error(eg.exceptions)
 
 
 async def cancellation():
@@ -256,26 +278,26 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-### Task Timeout
+### Timeouts
 
-You can use the `asyncio.wait_for` function to specify a time limit for a coroutine. If the task exceeds this time, it will be automatically canceled and a `TimeoutError` will be raised. If you only want a timeout notification without canceling the task, wrap the task with the `asyncio.shield` function, which prevents the task from being canceled.
+`asyncio.wait_for()` enforces a timeout on an awaitable. If time runs out, the task is cancelled automatically and `TimeoutError` is raised. If you want to be notified of a timeout without cancelling the underlying work, first create and keep a reference to the task with `asyncio.create_task()`, then wrap it in `asyncio.shield()` so external cancellation does not propagate directly into it.
 
-### Canceling Tasks
+### Cancellation
 
-If we encapsulate a coroutine into a task, we can manually cancel the task when needed. Canceling a task will raise a `CancelledError`. If the task is canceled within a task group, it will not interrupt the execution of other tasks—only exceptions other than `CancelledError` will halt the task group's execution. If the task group raises an exception, the `CancelledError` will not be wrapped in an `ExceptionGroup`.
+Once a coroutine is wrapped in a `Task`, you can cancel it manually with `task.cancel()`, which raises `CancelledError` inside the task. Inside a `TaskGroup`, cancelling an individual task does not abort the rest of the group—only exceptions other than `CancelledError` trigger group-wide cancellation. Likewise, `CancelledError` is not wrapped into the `ExceptionGroup` raised by a `TaskGroup`.
 
-Based on this behavior of task groups, you can choose between `gather` or task groups to run coroutines concurrently as needed.
+With these semantics in mind, you can pick either `gather()` or `TaskGroup` depending on how failures should propagate.
 
-### Handling Results and Exceptions Separately
+### Separating Results and Exceptions
 
-If you use the `gather` function with the `return_exceptions=True` parameter, the return value will include exceptions. Generally, we prefer to separate normal results from exceptions and handle them individually.
+When calling `gather(..., return_exceptions=True)`, results and exceptions arrive in the same list. In practice, you usually split them apart—as in `handle_exceptions()` above—and handle each group separately.
 
-### Task Group Exceptions
+### Exceptions in a `TaskGroup`
 
-When using task groups, you may encounter an `ExceptionGroup` exception, which contains an `exceptions` property that allows you to access the sub-exceptions thrown by the tasks and handle them as needed.
+A failing `TaskGroup` raises an `ExceptionGroup`, whose `.exceptions` attribute holds the individual sub-exceptions. On Python 3.11+, you can also use the `except*` syntax shown above to catch and handle specific exception types cleanly from the group.
 
-## Comprehensive Example
+## Putting It All Together
 
-To conclude, here’s a comprehensive example script that fetches various projects from awesome-dotnet and lists the top 10 projects with the most stars. The script uses the `httpx` library to send requests, retrieves star count information for hundreds of projects in just a few seconds, and includes features like a progress bar for reference.
+To wrap up, here is a real-world script that scrapes projects listed in `awesome-dotnet` and ranks the top 10 by GitHub stars. Using `httpx`, it fetches star counts for hundreds of repositories in just a few seconds, complete with a progress bar:
 
 <https://github.com/techstay/study-notes/blob/main/python/thirdparty-libraries/crawler/awesome_dotnet.py>

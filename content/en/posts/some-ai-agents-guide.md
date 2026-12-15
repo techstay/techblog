@@ -1,5 +1,5 @@
 ---
-title: A Tutorial on Using Some AI Agents
+title: A Guide to Using CLI AI Coding Agents
 description: "Follow my setup notes for Claude Code, OpenCode, Factory Droid and Crush, including model configuration with GLM Coding Plan and Claude Code skills."
 date: 2026-01-14
 categories: [ai]
@@ -9,15 +9,15 @@ lightgallery: false
 comment: true
 ---
 
-Recently, the topic of AI agents has been very hot. I've been learning about it too and made a summary of several agents I've used.
+AI coding agents have been everywhere lately, so I spent some time trying out several popular CLI agents. Here is a quick setup summary of the ones I've been using.
 
 ## Models
 
-The most popular models across the internet are still those from Anthropic, Google, and OpenAI. However, since their servers are overseas, it's a bit troublesome to use them in China. Additionally, overseas models are quite expensive. So I've been using the GLM Coding Plan, which is much more affordable.
+Models from Anthropic, Google, and OpenAI remain the most popular worldwide, but accessing them from China can be inconvenient and their pricing adds up quickly. For day-to-day coding, I went with Zhipu AI's **GLM Coding Plan**, which is much more budget-friendly.
 
 ## Claude Code
 
-First, let me introduce the currently most popular Claude Code, hereinafter referred to as CC. Although CC is a tool specifically designed for Claude models, it can also be configured to use third-party models, and the effect is pretty good.
+First up is the hottest CLI agent right now: **Claude Code** (CC for short). Although built for Claude models, it can also be configured to run against third-party Anthropic-compatible endpoints with solid results.
 
 ### Installation
 
@@ -25,17 +25,17 @@ First, let me introduce the currently most popular Claude Code, hereinafter refe
 irm https://claude.ai/install.ps1 | iex
 ```
 
-After installation, you can open CC with the `claude` command. If you have a Claude Pro account, you can start using Claude now. Of course, here I want to use third-party models, so additional configuration is needed.
+Once installed, run `claude` to launch CC. If you already have a Claude Pro subscription, you can start right away. To point it at a third-party model, a bit of extra configuration is needed.
 
 ### Configuration
 
-The simplest way to configure is to use Zhipu Qingyan's automated configuration assistant. Run the following command and follow the prompts.
+The easiest route is Zhipu's automated setup helper—run the command below and follow the prompts:
 
 ```sh
 npx @z_ai/coding-helper
 ```
 
-Alternatively, if you want to configure manually, edit the `$HOME/.claude/settings.json` configuration file, copy the following configuration, and fill in your own API KEY. If this file doesn't exist, you need to create it manually.
+Alternatively, configure it manually by editing `$HOME/.claude/settings.json` (creating the file if it doesn't exist) and filling in your own API key:
 
 ```json
 {
@@ -48,29 +48,29 @@ Alternatively, if you want to configure manually, edit the `$HOME/.claude/settin
 }
 ```
 
-After successful configuration, switch to your project in the command line, open CC, and there should be no login prompt, which means the configuration is successful. It's worth noting that after enabling Zhipu Qingyan's model, although the model displayed in the CC interface is still the claude model, it has actually been replaced with the GLM model. This point needs attention.
+Navigate to your project directory in the terminal and run `claude`. If it opens without asking you to log in, you're all set. Note that even after switching to Zhipu's endpoint, the CC UI still displays Claude model names—under the hood, requests are actually being served by GLM.
 
-### Configuring Skills
+### Installing Skills
 
-Recently, Claude also launched a powerful feature - Agent Skills. Essentially, it's still a prompt, telling the large model what to do now. But this is where it's interesting. Previously, to make large models implement complex functions, we needed to configure agents one by one, then design flowcharts to connect them. This was not only troublesome but also not universal, and it consumed quite a lot of tokens.
+Claude Code also introduced a powerful feature called **Agent Skills**. At its core, a skill is still structured prompting that guides the model on how to tackle a task, but packaged cleanly. Previously, building complex workflows meant wiring up multiple custom agents and rigid flowcharts—tedious, hard to reuse, and expensive in tokens.
 
-Claude Skills are different. They are actually some Markdown format files and code, which contain the skills and instructions that large models need to use. Large models will load these files when needed. The benefit of this approach is not only saving tokens, but more importantly, it separates the skills needed by large models individually, achieving universalization. In fact, there is now a Claude Skills Market with a large number of community skills. You can install them like plugins to enhance the capabilities of large models.
+Skills take a lighter approach: they are plain Markdown instructions and helper scripts that the model loads only when needed. That saves tokens and makes capabilities portable across projects. Community skill directories already exist where you can browse and install skills much like browser extensions.
 
-It's very simple to configure skills in CC, because this concept was proposed by them, so you can directly use the built-in functions to install skills. Taking the `planning-with-files` skill as an example, open CC and enter the following two commands in order to install this skill.
+Installing a skill in CC is built right in. Using `planning-with-files` as an example, open CC and run:
 
 ```sh
 /plugin marketplace add OthmanAdi/planning-with-files
 /plugin install planning-with-files@planning-with-files
 ```
 
-To query more skills, you can visit the following websites. It should be noted that skills may have security risks, so it's best to check them yourself before using.
+You can discover more community skills on the following sites. Keep in mind that third-party skills can carry security risks, so always inspect what you install:
 
 - [skillsmp](https://skillsmp.com/zh)
 - [mcpservers](https://mcpservers.org/claude-skills)
 
-## opencode
+## OpenCode
 
-Recently there's also a fairly hot open-source code agent called opencode.
+**OpenCode** is another popular open-source coding agent.
 
 ### Installation
 
@@ -78,11 +78,11 @@ Recently there's also a fairly hot open-source code agent called opencode.
 npm i -g opencode-ai
 ```
 
-opencode's usage is similar to Claude Code. It's worth mentioning that opencode can use the free GLM-4.7 model by default, so if you just want to try it out, opencode is a good choice.
+Its workflow is very similar to Claude Code. Notably, OpenCode comes with free access to the `GLM-4.7` model out of the box, making it a great zero-friction option if you just want to try out a CLI agent.
 
 ## Factory Droid
 
-This is also a very popular agent.
+**Factory Droid** is another widely used CLI coding agent.
 
 ### Installation
 
@@ -92,13 +92,13 @@ irm https://app.factory.ai/cli/windows | iex
 
 ### Configuration
 
-Automatic configuration.
+Automated setup:
 
 ```sh
 npx @z_ai/coding-helper
 ```
 
-The configuration file path is `$HOME/.factory/config.json`, and the file content is as follows.
+Manual configuration lives at `$HOME/.factory/config.json`:
 
 ```json
 {
@@ -115,7 +115,7 @@ The configuration file path is `$HOME/.factory/config.json`, and the file conten
 }
 ```
 
-## crush
+## Crush
 
 ### Installation
 
@@ -125,13 +125,13 @@ npm install -g @charmland/crush
 
 ### Configuration
 
-Automatic configuration.
+Automated setup:
 
 ```sh
 npx @z_ai/coding-helper
 ```
 
-The configuration file path is `$HOME/.config/crush/crush.json`, and the content is as follows.
+Manual configuration lives at `$HOME/.config/crush/crush.json`:
 
 ```json
 {

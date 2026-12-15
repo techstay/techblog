@@ -9,66 +9,98 @@ lightgallery: false
 comment: true
 ---
 
-Friends who often install operating systems should be very familiar with making bootable drives, as it is a necessary step every time an operating system is installed. If the operating system to be installed is different from the previous one, then the bootable drive has to be made again.
+If you install operating systems regularly, you know the drill: every time you need a different OS, you have to re-flash your USB drive from scratch.
 
-Is there any tool that can get this job done once and for all, thus bidding farewell to the complicated steps of making a bootable drive? There really is such a tool, which is the "bootable drive making magic tool Ventoy" to be introduced in this article!
+Is there a tool that sets up a bootable USB once and for all? Yes—**Ventoy**, one of the handiest multi-boot USB tools around.
 
 ## Download Ventoy
 
-Although Ventoy can also be downloaded from its [official website](https://www.ventoy.net), the speed is very slow. It is recommended to download it through the [Github link](https://github.com/ventoy/Ventoy/releases). When downloading, choose the proper compressed package for you system(I think for most people the choice would be windows).
+You can grab it from the official site, though if downloads are slow in mainland China, the [Gitee releases page](https://gitee.com/longpanda/Ventoy/releases/) is a faster mirror. Download the archive with `windows` in its filename.
 
-![Download](https://files.seeusercontent.com/2026/12/05/1Mtu/20250508000813.avif)
+![Download](https://files.seeusercontent.com/2026/12/05/Y1sn/image.avif)
 
-After the download is completed, extract the file. Locate _Ventoy2Disk.exe_, and you can launch the Ventoy main program.
+Extract the archive and double-click `Ventoy2Disk.exe` to launch Ventoy.
 
-## Feature Introduction
+## Interface Overview
 
-When you open Ventoy, you should see an interface similar to the following figure.
+Once opened, Ventoy's main window is clean and simple:
 
-- Some function items can be set in the menu bar.
-- The device section lists the current USB drive devices. If they are not displayed, you can unplug and replug the USB drive, and then click the refresh button on the right to check.
-- The section below the device lists the current local Ventoy version and the Ventoy version installed in the USB drive. If you have downloaded a new version of Ventoy, you can click the _Upgrade Button_ below to update the version in the USB drive.
+- The menu bar provides configuration options.
+- The **Device** dropdown lists connected USB drives. If yours doesn't show up, replug it and click the refresh icon on the right.
+- Below that, you'll see the local Ventoy package version alongside the version currently installed on the USB drive. When a new release comes out, click **Update** to upgrade the drive in place.
 
-![ventoy](https://files.seeusercontent.com/2026/12/05/4aVi/20250508001005.avif)
+![Ventoy](https://files.seeusercontent.com/2026/12/05/2yuK/image.avif)
 
 ## Getting Started
 
-### Creating a Bootable USB Drive
+### Create the Bootable USB Drive
 
-First, insert your USB drive and open Ventoy. If you're using it for the first time, only the local Ventoy version should be displayed.
+Plug in your USB drive and open Ventoy. On a fresh drive, only the local Ventoy version will appear.
 
-Click on the _Configuration Options_ menu, select _Secure Boot Support_, and then click the installation button below to create a Ventoy bootable USB drive. **Note that this operation will erase all data on the USB drive. Make sure there is no important data on the USB drive before proceeding.**
+Open the **Option** menu, make sure **Secure Boot Support** is checked, and click **Install**. **Warning: installing Ventoy erases everything on the USB drive, so back up any important files first.**
 
-If Ventoy has been installed previously and you want to upgrade it, there's no need to worry. Ventoy upgrades will not affect local data, and you can upgrade it directly.
+![Install to USB](https://files.seeusercontent.com/2026/12/05/No8o/image.avif)
 
-### Adding System Images
+If Ventoy is already installed and you're only upgrading to a newer version, clicking **Update** preserves all existing files on the drive.
 
-Okay, now the Ventoy bootable USB drive has been created. That's it? **Yes, it's that simple!**
+### Copy OS Images
 
-Now open the file manager, and you should see a USB drive named _Ventoy_. This is your bootable drive.
+That's it—your Ventoy drive is ready. Really? **Really, it's that simple.**
 
-What you need to do next is simple. Just directly copy all the system image files you need (with the file extension `.iso`) to the USB drive. You can place multiple versions of Windows systems such as Win7, Win10, Win11, and PE at the same time, and even Linux can be put in. Ventoy supports them all! You no longer need to frequently create system bootable drives!
+Open File Explorer and you'll see a USB volume named `Ventoy`. Simply copy your `.iso` files straight onto the drive. You can drop in Windows 7, Windows 10, Windows 11, WinPE rescue images, and Linux distributions side by side—Ventoy handles them all without re-formatting.
 
-Moreover, the USB drive can not only store image files. You can completely use it as an ordinary USB drive to store music, videos, documents, etc. Only when the computer is restarted and the USB drive is set as the first boot item in BIOS will it be used as a bootable drive.
+Even better, the drive still works as an ordinary flash drive for music, videos, and documents. It only acts as a bootable installer when you reboot and select it as the boot device.
 
-### Booting
+### Boot from Ventoy
 
-Restart the computer and enter the BIOS. Set Ventoy as the first boot item. Then you can enter the Ventoy boot interface. All the system images in Ventoy will be listed here. Use the cursor keys to select the image you want to boot and press Enter to start the system image.
+Restart your PC, enter BIOS/UEFI (or the boot menu), and choose the Ventoy USB drive. Ventoy will present a menu listing every ISO on the drive—highlight the one you want with the arrow keys and press Enter to boot.
 
-![ventoy](https://www.ventoy.net/static/img/screen/screen_bios2.png)
+![Ventoy boot menu](https://www.ventoy.net/static/img/screen/screen_bios2.png)
 
-## Extended Reading
+## Further Reading
 
-### System Download
+### Where to Download Windows ISOs
 
-It is recommended to download the Windows image file on [Microsoft Official Website](https://www.microsoft.com/en-us/software-download/windows11). Since systems such as Win7 and Win8 have ceased to be supported, only Win10 and Win11 systems are recommended for download and installation at present.
+[NEXT, ITELLYOU (MSDN)](https://next.itellyou.cn/) is a reliable place to find untouched official Microsoft images. Since Windows 7 and Windows 8 are end-of-life, stick to Windows 10 or Windows 11.
 
-After the download is completed, put the system image into the Ventoy boot disk, and then it can be started. After the download is completed, it is recommended to verify the image file first to ensure its accuracy before installation.
+![OS list](https://files.seeusercontent.com/2026/12/05/xT2q/image.avif)
 
-### Verifying the Image
+Select an OS to view its download links and grab the ISO via BitTorrent. Choosing the **Business Editions** image and selecting Pro during installation gives you the same features as Retail Pro while making volume activation much simpler.
 
-When downloading relatively large files such as system images, the download provider usually provides a set of verification codes, which look like a string of random characters. Its function is to confirm whether the downloaded file is complete and accurate. With the relatively good network conditions nowadays, the probability of download errors is relatively low, but transmission problems may still occur, resulting in errors in the downloaded file. For safety's sake, if the official provides a verification code, it is best to verify it after the download is completed to ensure that the file has no errors. If the file is incorrect, it can only be downloaded again.
+![System download](https://files.seeusercontent.com/2026/12/05/2bBo/image.avif)
 
-Here, the graphical tool [fhash](https://apps.microsoft.com/detail/9p4clcrv93dq) is recommended, which can be installed directly from the Microsoft Store. After the installation is completed, drag the large file to be verified in. After the calculation result comes out, compare it with the verification code provided by the official. If they are exactly the same, it means the file is fine. MD5, SHA1 and SHA256 are all types of verification algorithms, and it is sufficient to compare any one of them.
+Before copying a freshly downloaded ISO onto your Ventoy drive, it's good practice to verify its checksum first.
 
-![fhash](https://store-images.s-microsoft.com/image/apps.16986.14595527768898469.c25b2aed-5c60-4e71-b5d8-67f46c353307.a04087f4-8e50-4e07-bec9-9229b706d158)
+### WinPE Rescue Environments
+
+A WinPE environment is a lightweight, bootable Windows image bundled with partitioning, backup, and repair utilities—invaluable if you frequently troubleshoot PCs.
+
+Many third-party PE builds bundle adware, so be careful where you download them. Here are two clean options I've personally used (**use the direct links below rather than clicking random search results, and always verify the domain**):
+
+- [EasyU (优启通)](https://www.upe.net/) — my personal favorite.
+- [WePE (微 PE)](https://www.wepe.com.cn/) — another solid choice, though updated less frequently.
+
+By default, EasyU wants to format and write directly to a USB drive. Since we're using Ventoy, we just need an ISO instead: switch to the **Generate ISO** tab, click **Generate ISO**, and copy the resulting `.iso` file onto your Ventoy drive.
+
+![Generate ISO](https://files.seeusercontent.com/2026/12/05/xfB7/image.avif)
+
+### Verifying Image Checksums
+
+Large downloads like OS ISOs usually come with a checksum (MD5, SHA1, or SHA256) so you can confirm the file wasn't corrupted in transit. If an official hash is provided, verify it before installing; if it doesn't match, re-download the file.
+
+On Windows, [fHash](https://apps.microsoft.com/detail/9p4clcrv93dq?hl=zh-cn&gl=TW) from the Microsoft Store makes this effortless: drag and drop the ISO into the window and compare the computed hash against the published one. Matching any one of MD5, SHA1, or SHA256 is enough to confirm integrity.
+
+![fHash](https://store-images.s-microsoft.com/image/apps.16986.14595527768898469.c25b2aed-5c60-4e71-b5d8-67f46c353307.a04087f4-8e50-4e07-bec9-9229b706d158)
+
+### Activating Windows
+
+If you installed the Business Editions image recommended above, you don't need any third-party activator—just two built-in commands.
+
+Search for `cmd` in the Start menu, right-click **Command Prompt**, and choose **Run as administrator**. Then run these two commands one after the other (pressing Enter after each):
+
+```cmd
+slmgr /skms kms.03k.org
+slmgr /ato
+```
+
+![Windows activation](https://files.seeusercontent.com/2026/12/05/c0hW/image.avif)

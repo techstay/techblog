@@ -9,208 +9,202 @@ lightgallery: false
 comment: true
 ---
 
-KeePassXC is a free and open-source password manager with a wealth of powerful features to strongly protect your passwords. If you have registered many accounts, can't remember your passwords, and often need to reset them, you should definitely try KeePassXC. It will ensure you never have to worry about forgetting your passwords again!
+KeePassXC is a free, open-source password manager packed with features to keep your credentials strongly encrypted. If you juggle dozens of accounts and constantly have to reset forgotten passwords, KeePassXC is well worth a try—you'll never have to memorize every password again.
 
 ## Getting Started
 
 ### Download and Install
 
-First, go to the [official website](https://keepassxc.org) to download and install KeePassXC.
+Start by downloading and installing KeePassXC from the [official website](https://keepassxc.org).
 
 ### Create a Database
 
-Open the KeePassXC software, and you should see a similar interface. Before using it for the first time, you need to create a database. All your passwords will be securely stored in the database in an encrypted form. Even if the database is leaked, your passwords will remain protected.
+When you open KeePassXC for the first time, you'll see a welcome screen where you can create a new database. Every password you save will be stored encrypted inside this database file, so even if the file itself is exposed, your credentials stay protected.
 
-Click the "New Database" button in the interface to open the dialog. First, give your database a name — there are no strict requirements, just name it as you like.
+Click **Create new database** and give your database a name.
 
-![Create Database](https://files.seeusercontent.com/2026/12/05/oK3l/20250530040413.avif)
+![Create new database](https://files.seeusercontent.com/2026/12/05/5mfF/image.avif)
 
-Next, you need to set the database format and encryption settings. The default configuration is optimal, so you don't need to change anything here. Unless you have special requirements, the default decryption time of 1 second is sufficient. A longer decryption time uses more transformation rounds, making the database more secure, but it will also take longer to open and save.
+Next, configure the database format and encryption settings. The defaults are already well-tuned, and a 1-second decryption delay is plenty for most people. Increasing the delay raises the number of key-derivation rounds and makes brute-forcing harder, at the cost of slightly slower opens and saves.
 
-![Encryption Settings](https://files.seeusercontent.com/2026/12/05/3Uyh/20250530040524.avif)
+![Encryption settings](https://files.seeusercontent.com/2026/12/05/j9sN/image.avif)
 
-If you're interested, you can click "Advanced Settings" to modify the encryption algorithm and transformation rounds yourself. Different configurations require different amounts of time. After configuring, don't forget to click the "Benchmark 1 Second Delay" button to calculate the number of rounds needed for a 1-second delay based on your pc specs and device performance.
+If you'd like to customize the cipher or key-derivation rounds yourself, open **Advanced Settings**. Afterward, click **Benchmark 1 sec delay** so KeePassXC can calibrate the round count to your machine's hardware.
 
-![Advanced Settings](https://files.seeusercontent.com/2026/12/05/p1Mp/20250530040616.avif)
+![Advanced settings](https://files.seeusercontent.com/2026/12/05/0miZ/image.avif)
 
-Finally, you need to set a password for the database. Every time you use KeePassXC, you must enter this password to open the database. **If you forget the password, you will permanently lose access to the database, so be sure to remember it!**
+Finally, set a master password for the database. You'll need it every time you unlock KeePassXC. **If you forget this password, your database cannot be recovered—make sure you remember it!**
 
-![Password Setup](https://files.seeusercontent.com/2026/12/05/Yi3b/20250530040704.avif)
+![Password setup](https://files.seeusercontent.com/2026/12/05/dq9P/image.avif)
 
-If you are sure that no one else uses your computer and you don't want to enter a password every time you open KeePassXC, you can use a "lazy" method, but this will reduce security. This method is to use only a key file to encrypt the database. In the password setup dialog, select "Add Additional Protection," choose "Add Key File," then click "Generate" to create a key file with the `.keyx` extension. If you use only this file to encrypt the database, you won't need to enter a password next time — just click once. However, if someone else uses your computer, they can also access all your account information without a password.
+If nobody else uses your computer and you'd rather not type a password every time, there is a convenience shortcut—at the cost of lower security: encrypt the database with a key file only. In the credentials dialog, click **Add additional protection**, choose **Add Key File**, and click **Generate** to create a `.keyx` key file. With key-file-only authentication, unlocking takes a single click, though anyone with access to your computer can open the vault without a password.
 
-![Key File](https://files.seeusercontent.com/2026/12/05/mj5I/20250530041221.avif)
+For stronger security, you can combine a master password *and* a key file. Keep in mind that losing either one locks you out permanently, so always keep reliable backups and never put all your eggs in one basket.
 
-Of course, for greater security, you can use both a password and a key file to encrypt the database. In this case, losing either one will make your database permanently inaccessible. So, regardless of the method, I recommend making backups — never put all your eggs in one basket.
-
-After setting the password or key file, click Finish button. A dialog will pop up to choose the save location for the database. It's recommended to save the database in a cloud sync folder like OneDrive. This way, after modifying and saving the database, it will automatically sync to the cloud. Even if the local database is lost, you can quickly restore it from the cloud.
+Once credentials are set, click **Done** and choose where to save the database file. Storing it inside a cloud-synced folder such as OneDrive is a great habit—every change syncs automatically, so you can recover your vault even if your local drive fails.
 
 > [!NOTE]
-> If your device supports Windows Hello, just use a password to encrypt the database and enable Quick Unlock in the settings. You can then quickly unlock the database using fingerprint or facial recognition. This is currently the most convenient and secure method, as long as your device supports it.
+> If your device supports Windows Hello, stick with a master password and enable **Quick Unlock** in settings. You can then unlock your database with your fingerprint or face—the best balance of convenience and security.
 >
-> ![Quick Unlock](https://files.seeusercontent.com/2026/12/05/dXx4/20250530040931.avif)
+> ![Quick Unlock](https://files.seeusercontent.com/2026/12/05/Ao0o/image.avif)
 
 ### Create Groups
 
-To keep your passwords organized, it's best to group them by purpose. Right-click the root group and select "New Group," then assign a name, and add notes or an icon if needed. Once groups are set up, you can categorize your passwords for easier management and retrieval.
+To keep things tidy, organize entries into groups by purpose. Right-click the root group, select **New Group**, give it a name, and optionally add notes and an icon.
 
-![Create Group](https://files.seeusercontent.com/2026/12/05/b5Qg/20250530041417.avif)
-
-![Group Name](https://files.seeusercontent.com/2026/12/05/q6fL/20250530041610.avif)
-
-![Created Group](https://files.seeusercontent.com/2026/12/05/6pTj/20250530041655.avif)
+![New group](https://files.seeusercontent.com/2026/12/05/e1Rp/image.avif)
 
 ### Save Passwords
 
-The primary function of KeePassXC is to save passwords. Select a group, then click _Entry → New Entry_ in the menu bar or the _Add New Entry_ button in the toolbar to open the add entry dialog.
+Select a group, then open the new-entry dialog via *Entries -> New Entry* or the toolbar button.
 
-Fill in the password details as follows:
+Fill in the fields as needed:
 
 > [!NOTE]
-> You can get a program's title by checking the window title or viewing it in Task Manager.
+> You can check a window's title in its title bar or via Task Manager.
 
-- Title: The name of the password entry. For auto-type, the title must match the target program's window title.
-- Username: The username to save. If the database already has the same username, it can auto-complete.
-- Password: The password to save. Click the square button next to the password field to launch the password generator. The line below shows password strength with colors.
-- URL: The website address for the account. Click the download button to fetch the site's favicon as the entry's icon.
-- Tags: Add tags to the entry (English only).
-- Expiry Date: Set a password expiry date if needed. Usually not required unless you have higher security needs.
-- Notes: Add any additional notes if necessary.
+- **Title**: The entry's display name. If you plan to use Auto-Type, this should match the target application's window title.
+- **Username**: The account username (existing usernames in the database will auto-complete).
+- **Password**: Your password. Click the dice icon on the right to open the password generator; the colored bar underneath indicates password strength.
+- **URL**: The associated website address. Click the download icon next to the field to fetch the site's favicon as the entry icon.
+- **Tags**: Optional tags for filtering (ASCII/English only).
+- **Expires**: Optional expiration date if you want reminders to rotate a password periodically.
+- **Notes**: Any extra details you want to keep with the entry.
 
-![Add Account](https://files.seeusercontent.com/2026/12/05/we9B/20250530042351.avif)
+![Add account](https://files.seeusercontent.com/2026/12/05/v4nU/image.avif)
 
-### Using Passwords
+### Use Saved Passwords
 
-After saving passwords, how do you use them? It's simple: open KeePassXC, find the entry you need, right-click it, and select _Copy Username_ or _Copy Password_ to paste them where needed. You can also use keyboard shortcuts or toolbar icons (the third group of icons in the toolbar). The default shortcuts are _Ctrl+B_ and _Ctrl+C_.
+To use a saved login, locate the entry in KeePassXC, right-click it, and choose *Copy Username* or *Copy Password*—or use the toolbar icons and default shortcuts `Ctrl+B` (username) and `Ctrl+C` (password).
 
-![Use Password](https://files.seeusercontent.com/2026/12/05/Kw0l/20250530042630.avif)
+![Use passwords](https://files.seeusercontent.com/2026/12/05/9ghH/image.avif)
 
-Many programs can access the clipboard. To prevent accidental password leaks from copying and pasting, KeePassXC uses a timeout mechanism. By default, the clipboard is cleared after 10 seconds to protect your passwords. You can see the countdown in the status bar at the bottom right.
+Because other apps can inspect the clipboard, KeePassXC automatically clears copied credentials after 10 seconds by default. You can see the countdown in the bottom-right status bar.
 
 ### Auto-Type
 
-KeePassXC also has a powerful auto-type feature for automatically filling in usernames and passwords.
+KeePassXC's **Auto-Type** feature can type your username and password into login forms automatically.
 
-First, open the settings via _Tools → Settings_ or the gear icon in the toolbar. Go to _General → Auto-Type_, assign a global auto-type shortcut (e.g., _Ctrl+Alt+A_), and click Save. By default, a dialog will pop up before each auto-type. You can uncheck _Always ask before performing auto-type_ in settings so that if only one matching entry exists, auto-type will start immediately. If there are multiple matches, the dialog will appear.
+Open settings via *Tools -> Settings* (or the gear icon), navigate to *General -> Auto-Type*, assign a global Auto-Type shortcut (such as `Ctrl+Alt+A`), and save. By default, KeePassXC asks for confirmation before typing; uncheck *Always ask before performing Auto-Type* if you want single matches to fill immediately (it will still prompt when multiple entries match).
 
-![Auto Type Settings](https://files.seeusercontent.com/2026/12/05/bK9i/20250530042732.avif)
+![Auto-Type settings](https://files.seeusercontent.com/2026/12/05/1Dgl/image.avif)
 
-You can also modify the auto-type sequence in two ways: in the entry editor for individual entries, or by right-clicking a group and selecting _Edit Group_ to apply a sequence to all entries in that group. To change the sequence for all entries, edit the root group's settings. My sequence is `{CLEARFIELD}{USERNAME}{TAB}{CLEARFIELD}{PASSWORD}`, which clears the username and password fields before auto-typing. You can also add `{ENTER}` at the end to submit the form after auto-type.
+You can also customize the Auto-Type keystroke sequence either per entry (in the entry editor's Auto-Type tab) or per group (right-click a group and choose *Edit Group*; editing the root group applies to everything). I use `{CLEARFIELD}{USERNAME}{TAB}{CLEARFIELD}{PASSWORD}`, which clears any pre-filled text before typing the username and password. Append `{ENTER}` if you want it to submit automatically.
 
-![Auto-Type Sequence](https://files.seeusercontent.com/2026/12/05/3mnQ/20250530042918.avif)
+![Auto-Type sequence](https://files.seeusercontent.com/2026/12/05/8omY/image.avif)
 
-If you don't want to change it, you can use the default sequence: `{USERNAME}{TAB}{PASSWORD}{ENTER}`. This means: enter the username, press TAB to switch to the password field, enter the password, and press Enter to confirm.
+The default sequence is `{USERNAME}{TAB}{PASSWORD}{ENTER}`, which types the username, presses Tab to move to the password field, types the password, and hits Enter.
 
 > [!NOTE]
-> You can view all auto-type codes in the official [reference manual](https://keepassxc.org/docs/KeePassXC_UserGuide.html#_auto_type_actions).
+> See the official [User Guide](https://keepassxc.org/docs/KeePassXC_UserGuide.html#_auto_type_actions) for the full list of Auto-Type placeholders.
 
-After everything is set up, it's time to witness the magic! In the target program, click the input field, then press the shortcut you set (e.g., `Ctrl+Alt+A`), and KeePassXC will elegantly auto-type your password!
+Once configured, focus the login input field in your target app and press your Auto-Type shortcut (e.g., `Ctrl+Alt+A`)—KeePassXC will type everything in smoothly.
 
-![KeepassXC Auto Fill](https://files.seeusercontent.com/2026/12/05/xc6B/gif.avif)
+![KeePassXC Auto-Type](https://files.seeusercontent.com/2026/12/05/uF1y/keepassxc-autofill.avif)
 
 > [!WARNING]
-> Auto-type does not work in all programs (such as QQ); only those that support clipboard pasting can use auto-type.
+> Auto-Type does not work in every application (for example, QQ's hardened password box). It only works in apps that accept standard keyboard/clipboard input.
 
 ## Advanced Tips
 
 ### Password Generator
 
-Click _Tools → Password Generator_ in the menu or the fourth square icon in the toolbar to open the password generator. You can also open it from the password field when creating or editing an entry.
+Open the password generator from *Tools -> Password Generator* or the dice icon in the toolbar (or right next to the password field when editing an entry).
 
-The password generator can create strong random passwords, which you can save in KeePassXC or copy elsewhere. The two buttons next to the password field are _Regenerate Password_ and _Copy to Clipboard_. If you're not satisfied with the generated password, use controls below to change the length and character types.
+Use it to create strong random passwords, with quick buttons to regenerate or copy to the clipboard. Switch to the advanced options to customize length and character sets.
 
-![Password Generator](https://files.seeusercontent.com/2026/12/05/eQx7/20250530043958.avif)
+![Password generator](https://files.seeusercontent.com/2026/12/05/i2Pl/image.avif)
 
 > [!WARNING]
-> The password generator does not save history. Once you close the window and reopen it, the generated password will change. If you need to copy the same password multiple times, save it as an entry first to avoid losing it.
+> The password generator does not keep a history—closing and reopening it generates a brand-new password. Save the password into an entry right away so you don't lose it.
 
 ### Browser Integration
 
-Browsers are also desktop applications, so KeePassXC can auto-fill in browsers as well. In this case, set the entry's title to the web page's title. You still need to add the entry in KeePassXC first.
+Auto-Type works in browsers too (by matching the page title), provided you already created an entry. To automatically save and fill web logins directly from your browser, enable KeePassXC's browser integration.
 
-What if you want to automatically save passwords entered in the browser to KeePassXC? KeePassXC provides browser integration for this.
+First, install the browser extension from the [Chrome Web Store](https://chrome.google.com/webstore/detail/keepassxc-browser/oboonakemofpalcgghocfoadofidjkkk) or [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/keepassxcbrowser/pdffhmdngciaglkoonimfcmckehcpafo).
 
-First, install the browser extension from the [Chrome Web Store](https://chrome.google.com/webstore/detail/keepassxc-browser/oboonakemofpalcgghocfoadofidjkkk) or [Edge Store](https://microsoftedge.microsoft.com/addons/detail/keepassxcbrowser/pdffhmdngciaglkoonimfcmckehcpafo).
+Next, open KeePassXC's settings, enable **Browser Integration**, and check the browsers you want to connect.
 
-Then, open the settings via the gear icon in the toolbar, enable _Browser Integration_, and check the browsers you want to integrate under _Enable integration for these browsers_.
+![Browser integration](https://files.seeusercontent.com/2026/12/05/5Qpl/image.avif)
 
-![Browser Integration](https://files.seeusercontent.com/2026/12/05/g2yW/20250530044118.avif)
+Back in your browser, click the KeePassXC extension icon, click **Connect**, and give the connection a name. Once the icon turns green, the extension is linked and will offer to save and auto-fill logins as you browse.
 
-Go back to your browser, click the newly installed KeePassXC extension, and click Connect. Enter a name for the browser. When KeePassXC turns green, the extension is successfully connected. Now, when you fill in passwords in the browser, you'll be prompted to save them to KeePassXC.
+![Connected](https://files.seeusercontent.com/2026/12/05/r9iG/image.avif)
 
-### Disable Screen Capture Protection
+### Disable Screen-Capture Protection
 
-KeePassXC enables screen capture protection by default. When taking screenshots, recording, streaming, or remote controlling, the KeePassXC window will appear black. Sometimes you may want to temporarily disable this feature, such as when writing a tutorial.
+By default, KeePassXC blocks screenshots and screen recordings—its window shows up as a black box. If you need to turn that off temporarily (for example, while writing a tutorial), launch KeePassXC with the `--allow-screencapture` flag.
 
-To disable it, simply start KeePassXC with the `--allow-screencapture` parameter. Find the KeePassXC shortcut on your desktop, right-click and select _Properties_, and add the parameter at the end of the _Target_ field. If the path contains spaces, the path will be in quotes — make sure to add the parameter outside the quotes, after a space.
+Right-click your KeePassXC desktop shortcut, open *Properties*, and append `--allow-screencapture` at the end of the *Target* field (outside the closing quote if the executable path contains spaces, preceded by a space).
 
-![Allow Screen Capture](https://files.seeusercontent.com/2026/12/05/s2Lj/image.avif)
+![Allow screen capture](https://files.seeusercontent.com/2026/12/05/s2Lj/image.avif)
 
-### Reference Entries
+### Entry References
 
-Sometimes you need to use the same username or password in multiple URLs or programs. Maintaining multiple identical entries is cumbersome. KeePassXC provides a reference entry feature to solve this.
+If the same username and password are used across multiple websites or apps, maintaining duplicate entries gets tedious. KeePassXC solves this with entry references.
 
-Right-click the entry you want to copy, then click _Clone Entry_. In the dialog, check _Replace username and password with references_ and click OK. Modify the cloned entry as needed; note that its username and password are references and don't need to be changed. Changing the original entry will automatically update all references.
+Right-click the original entry, select *Clone Entry*, check *Replace username and password with references*, and confirm. Adjust the cloned entry's title or URL as needed—whenever you update the original entry, every reference updates automatically.
 
-![Clone Entry](https://files.seeusercontent.com/2026/12/05/yOf4/20250530044516.avif)
+![Clone entry](https://files.seeusercontent.com/2026/12/05/c9Hc/image.avif)
 
 ### TOTP
 
-Some websites support TOTP-based two-factor authentication, and KeePassXC can also store TOTP secrets.
+KeePassXC can also store TOTP secrets for two-factor authentication.
 
-When enabling two-factor authentication, the website usually provides a QR code or secret. Right-click the entry, select _TOTP → Set up TOTP_, and paste the secret from the website into the _Secret_ field, then click OK. You can now get TOTP codes from KeePassXC. If the website only provides a QR code, you can install the `Authenticator: 2FA Client` extension in your browser, scan the QR code and then retrieve secret from it.
+When enabling 2FA on a website, copy the provided secret key, right-click the entry in KeePassXC, choose *TOTP -> Set up TOTP...*, paste the key into the *Secret Key* field, and click OK. KeePassXC will now generate your 6-digit verification codes directly.
+
+![TOTP](https://files.seeusercontent.com/2026/12/05/t7pC/image.avif)
 
 > [!WARNING]
-> TOTP codes are time-based. Make sure your system time is accurate, or the codes won't work.
+> TOTP codes are time-based, so make sure your system clock is accurate—otherwise the generated codes won't match.
 
-### Add More Attributes to Entries
+### Custom Attributes and Attachments
 
-Previously, we only filled in the basic fields for password entries. If your account needs to store more attributes, KeePassXC supports this as well.
+If an account needs extra fields beyond the basics, open the *Advanced* tab in the entry editor to add custom attributes. Check the *Protect* box next to any sensitive field to mask its value, and toggle visibility with the eye button below.
 
-When editing an entry, select the _Advanced_ tab on the left to access more detailed fields. Here you can add more account-related information. If you need to keep information confidential, check the _Protect_ box to hide it. To view hidden information, click the _Show/Hide_ button below the checkbox.
+You can also attach files—such as ID scans or recovery keys—right inside the entry.
 
-You can even add attachments, such as images of documents in the entry. KeePassXC can save them for you.
+![Advanced attributes](https://files.seeusercontent.com/2026/12/05/5wGx/image.avif)
 
-![Advanced Attributes](https://files.seeusercontent.com/2026/12/05/Lmw1/20250530045702.avif)
+### Other Useful Settings
 
-### Other Settings
+A few extra preferences worth enabling:
 
-KeePassXC has many configuration options you can enable as needed.
+- Under *Startup*, enable *Automatically launch KeePassXC at system startup* and *Minimize window after unlocking database*.
 
-To optimize startup behavior, select _Startup_ and enable _Automatically launch KeePassXC at system startup_ and _Minimize window after unlocking database_.
+![Auto-start](https://files.seeusercontent.com/2026/12/05/7wpV/image.avif)
 
-![Auto Start](https://files.seeusercontent.com/2026/12/05/f4Ky/20250530045855.avif)
+- By default, clicking the close button exits KeePassXC. To keep it running in the system tray, go to *User Interface* and enable *Minimize instead of exiting the application*, *Show a system tray icon*, and *Minimize window to tray*.
 
-Clicking the close button will exit KeePassXC by default. To keep it in the system tray, enable _Minimize instead of app exit_, _Show system tray icon_, and _Hide windows to system tray when minimized_ under _User Interface_.
+![Minimize to tray](https://files.seeusercontent.com/2026/12/05/Qlv1/image.avif)
 
-![Minimize](https://files.seeusercontent.com/2026/12/05/Svz2/20250530050134.avif)
+- If your system supports Windows Hello or Touch ID, enable **Quick Unlock** for biometric unlocking.
 
-If your system supports Windows Hello or Touch ID, you can enable Quick Unlock. Next time you unlock the database, you can use fingerprint or facial recognition instead of entering a password.
+![Quick Unlock](https://files.seeusercontent.com/2026/12/05/Ao0o/image.avif)
 
-![Quick Unlock](https://files.seeusercontent.com/2026/12/05/dXx4/20250530040931.avif)
+### Auto-Start with Administrator Privileges
 
-### Run as Administrator at Startup
+Because KeePassXC normally launches with standard user privileges, it cannot Auto-Type into elevated (administrator) windows. Its built-in auto-start option only launches as a standard user, so to auto-start it elevated on Windows, use Task Scheduler.
 
-By default, KeePassXC starts with normal privileges and cannot perform auto-type in windows running as administrator. To use auto-type in such windows, KeePassXC itself must also run as administrator. However, KeePassXC's built-in auto-start only runs with normal privileges. To run KeePassXC as administrator at startup, use Task Scheduler.
-
-First, disable KeePassXC's built-in auto-start. Then, open an administrator Command Prompt or PowerShell window and run the following command to create a scheduled task for KeePassXC. Replace `KeePassXC.exe` with the absolute path to KeePassXC. If the path contains spaces, enclose it in double quotes.
+First, turn off KeePassXC's built-in auto-start. Then open an elevated Command Prompt or PowerShell window and create a scheduled task—replace `KeePassXC.exe` with the full path to your executable (wrapped in quotes if it contains spaces):
 
 ```sh
-schtasks /create /tn keepassxc /tr "KeePassXC.exe" /sc ONLOGON /rl HIGHEST
+schtasks /create /tn KeePassXC /tr "KeePassXC.exe" /sc ONLOGON /rl HIGHEST
 ```
 
-After creating the task, run the following command to start KeePassXC. If it opens successfully, the scheduled task was created correctly, and KeePassXC will auto-start next time you log in.
+Test the task right away:
 
 ```sh
-schtasks /run /tn keepassxc
+schtasks /run /tn KeePassXC
 ```
 
-If nothing happens, the path to KeePassXC is incorrect. Delete the task and recreate it.
+If KeePassXC opens, you're all set—it will launch elevated on every login. If nothing happens, double-check the path, delete the task, and recreate it:
 
 ```sh
-schtasks /delete /tn keepassxc
+schtasks /delete /tn KeePassXC
 ```
 
-## Summary
+## Conclusion
 
-Through the above introduction, I believe you should now be familiar with the various usage methods of KeePassXC. I believe it will bring you great convenience in password management in the future. I will also continue to share various tutorials in the future. See you next time!
+That covers the essentials and handy power-user features of KeePassXC. Hopefully it makes managing your passwords much simpler and safer. See you in the next guide!

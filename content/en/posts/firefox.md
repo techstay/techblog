@@ -9,48 +9,48 @@ lightgallery: false
 comment: true
 ---
 
-I've tried many browsers over the years, but I keep coming back to Firefox. The deciding features for me were simple: opening bookmarks in a new tab and showing search results in a new tab. I was surprised that mainstream browsers like Chrome and Edge don't provide these small conveniences, so Firefox became the obvious choice. This article documents some of the Firefox settings and tweaks I use.
+I've tried plenty of browsers over the years, yet I always end up coming back to Firefox. My reason is simple: opening bookmarks in a new tab and opening search results in a new tab by default. Surprisingly, neither Chrome nor Edge offers native toggles for these basic conveniences, leaving Firefox as the standout choice. Here are the settings and visual tweaks I use in my daily Firefox setup.
 
 ## Feature Customization
 
 ### Enable Vertical Tabs
 
-Right-click on an empty area of the Firefox toolbar and choose "Customize Toolbar" — this lets you heavily customize the browser's UI to your taste. Arrange the toolbar and other UI elements however you prefer.
+Start by right-clicking an empty area on the toolbar and selecting **Customize Toolbar**—Firefox gives you a surprising amount of freedom to rearrange its layout to suit your workflow.
 
-I also recommend right-clicking the tab bar and selecting "Enable vertical tabs" (or using an extension that provides vertical tabs). Modern monitors are wide, and many websites are not well-optimized for wide layouts, leaving large blank margins on both sides. Switching to vertical tabs makes better use of the horizontal space and frees up some vertical space. If you tend to keep many tabs open at once, vertical tabs also make it easier to find the tab you want.
+I also recommend right-clicking the tab strip and choosing **Turn on Vertical Tabs**. Modern widescreen monitors have plenty of horizontal space, yet many websites leave wide empty margins on both sides. Moving tabs to the side puts that extra width to good use while freeing up vertical viewing height, and makes it much easier to scan through tabs if you tend to keep dozens open at once.
 
-### Open Bookmarks and Search Results in New Tabs
+### Open Bookmarks and Searches in New Tabs
 
-This is one of the features I find most useful. Surprisingly, most mainstream browsers don't provide it, but Firefox (and some Chromium forks) can. With these settings enabled, you don't have to create a blank tab first and then open a bookmark or start a search — the result opens directly in a new tab.
+This is a huge quality-of-life improvement: you no longer have to manually open a blank tab first before clicking a bookmark or typing a search query. Aside from Firefox and a handful of Chromium forks, mainstream browsers rarely support this natively.
 
-To enable these options, open `about:config` in Firefox and search for the following preferences. Set each one to `true` (or the recommended value) to enable the behavior:
+To enable it, open `about:config` in Firefox, search for the three preferences below, and set them all to `true`:
 
 - `browser.search.openintab`
 - `browser.tabs.loadBookmarksInTabs`
 - `browser.urlbar.openintab`
 
-## Browser Appearance
+## Visual Customization
 
-### Firefox-WinUI Theme
+### The Firefox-WinUI Theme
 
-The default Firefox look is fine, but you can customize appearance using user themes and extensions. I use the Firefox-WinUI user theme (<https://github.com/Lockframe/Firefox-WinUI>) to integrate Firefox with Windows 11 and enable acrylic (translucent) effects — the result looks great.
+Firefox's default look is fairly plain, but user themes make it easy to modernize. I use [Firefox-WinUI](https://github.com/Lockframe/Firefox-WinUI), which blends Firefox seamlessly into Windows 11 with translucent Acrylic effects.
 
-### Copy Profile Files
+### Copy the Theme Files
 
-Open `about:support` in Firefox and locate the `Profile Folder`. Click the "Open Folder" button next to it to open the profile directory in your file explorer.
+Open `about:support` in Firefox, locate **Profile Folder**, and click **Open Folder**.
 
-Download the theme package from the `Firefox-WinUI` repository, extract it, and copy the `chrome` folder and the `user.js` file into your Firefox profile folder.
+Download the `Firefox-WinUI` release archive, extract it, and copy both the `chrome` folder and the `user.js` file into your profile folder.
 
-### Theme Settings
+### Theme Preferences
 
-Finally, open `about:config` and add or modify the following preferences. The Firefox-WinUI project contains additional configurable options — refer to its README if you want more customization.
+Finally, open `about:config` and add or update the following preferences (check the `Firefox-WinUI` repository for additional customization flags):
 
-Enable the browser's translucent/Mica effects:
+Enable translucent window effects:
 
 - `widget.windows.mica`
 - `widget.windows.mica.popups` (set to `1` or `2`)
 - `browser.tabs.allow_transparent_browser`
-- `uc.winui.more-acrylic` (adds acrylic effect to the navigation bar, bookmarks bar, and selected tab)
-- `uc.winui.acrylic-animations` (experimental acrylic animation effects)
+- `uc.winui.more-acrylic` (adds Acrylic translucency to the navigation bar, bookmarks bar, and active tab)
+- `uc.winui.acrylic-animations` (experimental Acrylic animations)
 
-After applying these settings, your Firefox should get a visual refresh with beautiful translucent effects. Enjoy using Firefox!
+Restart Firefox once everything is in place—you'll have a crisp, translucent Windows 11 look that makes Firefox a joy to use every day.

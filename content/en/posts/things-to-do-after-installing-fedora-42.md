@@ -9,66 +9,66 @@ lightgallery: false
 comment: true
 ---
 
-When installing Fedora 42 Workstation on a physical machine or virtual machine, you need to enable third-party repositories during the installation process. After installation, you can follow this guide to further configure your system. If you are using a different version of Fedora, some configurations in this article may not apply.
+After installing Fedora 42 Workstation on bare metal or in a virtual machine (make sure to enable third-party repositories during setup), follow this checklist to configure and polish the system. If you're running a different Fedora release, some steps may vary.
 
 ## System Configuration
 
-### No Password sudo
+### Passwordless `sudo`
 
-By default, running sudo commands requires entering a password. If you don't want to enter your password every time you use sudo, you can run the following command:
+By default, `sudo` prompts for your password. If you'd rather skip password prompts on a personal machine, add a drop-in rule:
 
 ```sh
 echo "$(whoami) ALL=(ALL) NOPASSWD: ALL" | sudo tee "/etc/sudoers.d/$(whoami)"
 ```
 
-### System Update
+### Update the System
 
-The system is not up to date by default after installation. It's best to update your system before performing other operations to keep it current.
+A fresh install is rarely up to date, so pull the latest packages first:
 
 ```sh
 sudo dnf -y update
 ```
 
-After the update, it's recommended to reboot your system.
+Reboot once the update finishes.
 
-### NVIDIA Driver
+### NVIDIA Drivers
 
-If you use an NVIDIA graphics card, install the following driver:
+If your machine has an NVIDIA GPU, install the proprietary driver package:
 
 ```sh
 sudo dnf install -y akmod-nvidia
 ```
 
-Wait a moment, then run the following command to check if the NVIDIA kernel module has been built. After that, reboot your system.
+Wait a few moments for the kernel module to finish building, verify it with the command below, and then reboot:
 
 ```sh
 modinfo -F version nvidia
 ```
 
-### Set Hostname
+### Set the Hostname
 
 ```sh
 sudo hostnamectl set-hostname myfedora
 ```
 
-### Optimize Boot Speed
+### Speed Up Boot Time
 
 ```sh
 sudo systemctl disable NetworkManager-wait-online.service
 sudo rm /etc/xdg/autostart/org.gnome.Software.desktop
 ```
 
-## System Beautification
+## Desktop Customization
 
 ### Install GNOME Shell Extensions
 
-First, install the extension and tweak tools:
+First install GNOME Tweaks and the Extensions manager:
 
 ```sh
 sudo dnf install -y gnome-tweaks gnome-extensions-app
 ```
 
-Here are some GNOME Shell extensions you can install as needed:
+Install the GNOME Shell extensions you need from Fedora's repositories:
 
 ```sh
 sudo dnf install -y gnome-shell-extension-pop-shell xprop
@@ -80,21 +80,21 @@ sudo dnf install -y gnome-shell-extension-caffeine
 sudo dnf install -y gnome-shell-extension-drive-menu
 ```
 
-Some GNOME Shell extensions can only be installed online:
+Some extensions are only available online via GNOME Extensions:
 
-- [vitals](https://extensions.gnome.org/extension/1460/vitals/): An extension that displays system information in the top bar
+- [Vitals](https://extensions.gnome.org/extension/1460/vitals/) — displays system metrics in the top bar.
 
-After installation, you can enable and adjust the settings of each extension in the Extensions app.
+Open the Extensions app afterward to enable and fine-tune each extension.
 
 ### Window Effects
 
-The following extensions also need to be enabled in the Extensions app:
+These extensions can also be installed and enabled via the Extensions app:
 
-- [Burn My Windows - GNOME Shell Extensions](https://extensions.gnome.org/extension/4679/burn-my-windows/): Window open/close effects
-- [compiz-windows-effect](https://extensions.gnome.org/extension/3210/compiz-windows-effect/): Window movement effects
-- [compiz-alike-magic-lamp-effect](https://extensions.gnome.org/extension/3740/compiz-alike-magic-lamp-effect/): Window maximize/minimize effects
+- [Burn My Windows](https://extensions.gnome.org/extension/4679/burn-my-windows/) — open/close animations for windows.
+- [Compiz Windows Effect](https://extensions.gnome.org/extension/3210/compiz-windows-effect/) — wobbly window movement.
+- [Compiz alike magic lamp effect](https://extensions.gnome.org/extension/3740/compiz-alike-magic-lamp-effect/) — genie minimize/unminimize animation.
 
-### Install Icon Theme
+### Icon Theme
 
 ```sh
 git clone https://github.com/vinceliuice/Tela-icon-theme --depth=1
@@ -102,9 +102,9 @@ cd Tela-icon-theme
 ./install.sh -a
 ```
 
-### WhiteSur Theme
+### WhiteSur GTK Theme
 
-Clone the theme and install it:
+Clone and install the theme:
 
 ```sh
 git clone https://github.com/vinceliuice/WhiteSur-gtk-theme --depth=1
@@ -112,7 +112,7 @@ cd WhiteSur-gtk-theme
 ./install.sh
 ```
 
-### grub2 Theme
+### GRUB 2 Theme
 
 ```sh
 git clone https://github.com/vinceliuice/grub2-themes --depth=1
@@ -120,19 +120,19 @@ cd grub2-themes
 sudo ./install.sh -t whitesur -i whitesur
 ```
 
-### Terminal Configuration
+### Terminal Shell Setup
 
-Use zsh:
+Using Zsh:
 
 ```sh
 sudo dnf install -y zsh
 curl -fsSL https://raw.githubusercontent.com/zimfw/install/master/install.zsh | zsh
 ```
 
-Use fish:
+Using Fish:
 
 ```sh
-sudo dnf install -y zsh
+sudo dnf install -y fish
 ```
 
 ## Reference
