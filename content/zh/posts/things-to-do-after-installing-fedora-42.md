@@ -31,7 +31,7 @@ sudo dnf -y update
 
 更新完毕之后最好重启一下系统。
 
-### nvidia 驱动
+### NVIDIA 驱动
 
 如果你使用 NVIDIA 显卡，那么安装下面的驱动。
 
@@ -60,7 +60,7 @@ sudo rm /etc/xdg/autostart/org.gnome.Software.desktop
 
 ## 系统美化
 
-### 安装 gnome shell 扩展
+### 安装 GNOME Shell 扩展
 
 先安装扩展和优化工具。
 
@@ -68,7 +68,7 @@ sudo rm /etc/xdg/autostart/org.gnome.Software.desktop
 sudo dnf install -y gnome-tweaks gnome-extensions-app
 ```
 
-下面是一些 gnome shell 扩展，按需安装。
+下面是一些 GNOME Shell 扩展，按需安装。
 
 ```sh
 sudo dnf install -y gnome-shell-extension-pop-shell xprop
@@ -80,9 +80,9 @@ sudo dnf install -y gnome-shell-extension-caffeine
 sudo dnf install -y gnome-shell-extension-drive-menu
 ```
 
-还有一些 gnome shell 扩展只能在线安装。
+还有一些 GNOME Shell 扩展只能在线安装。
 
-- [vitals](https://extensions.gnome.org/extension/1460/vitals/)，在顶栏显示系统信息的扩展
+- [Vitals](https://extensions.gnome.org/extension/1460/vitals/)，在顶栏显示系统信息的扩展
 
 安装完成之后可以在扩展程序中开启和调整各个扩展的设置。
 
@@ -112,7 +112,7 @@ cd WhiteSur-gtk-theme
 ./install.sh
 ```
 
-### grub2 主题
+### GRUB 2 主题
 
 ```sh
 git clone https://github.com/vinceliuice/grub2-themes --depth=1
@@ -122,17 +122,17 @@ sudo ./install.sh -t whitesur -i whitesur
 
 ### 终端配置
 
-使用 zsh。
+使用 Zsh：
 
 ```sh
 sudo dnf install -y zsh
 curl -fsSL https://raw.githubusercontent.com/zimfw/install/master/install.zsh | zsh
 ```
 
-使用 fish。
+使用 Fish：
 
 ```sh
-sudo dnf install -y zsh
+sudo dnf install -y fish
 ```
 
 ## 参考

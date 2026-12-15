@@ -13,7 +13,7 @@ comment: true
 
 ## 模型
 
-现在全网最流行的自然还是 Anthropic、Google 以及 OpenAI 的模型，不过由于他们的服务区都在国外，所以国内要用起来稍微有点麻烦，而且另一方面国外模型的价格也挺贵的。所以我就用了最近质谱清言推出的 GLM Coding Plan，价格实惠的多。
+现在全网最流行的自然还是 Anthropic、Google 以及 OpenAI 的模型，不过由于它们的服务器都在国外，国内用起来稍微有点麻烦，而且国外模型的价格也挺贵的。所以我选择了智谱清言推出的 GLM Coding Plan，价格实惠得多。
 
 ## Claude Code
 
@@ -25,17 +25,17 @@ comment: true
 irm https://claude.ai/install.ps1 | iex
 ```
 
-安装完成后用`claude`命令就可以打开 CC 了。如果你有 Claude Pro 账号的话，现在就可以开始打开 Claude 开始使用了。当然这里我要用第三方模型，所以还需要额外的配置。
+安装完成后用 `claude` 命令就可以打开 CC 了。如果你有 Claude Pro 账号的话，现在就可以直接打开 Claude 使用了。当然这里我要用第三方模型，所以还需要额外的配置。
 
 ### 配置
 
-最简单的配置办法就是用质谱清言的自动化配置助手，运行下面的命令，然后按照提示操作即可。
+最简单的配置办法就是用智谱清言的自动化配置助手，运行下面的命令，然后按照提示操作即可。
 
 ```sh
 npx @z_ai/coding-helper
 ```
 
-或者，如果你想手动配置，就编辑`$HOME/.claude/settings.json`配置文件，复制下面的配置，并填入你自己的 API KEY。如果没有这个文件的话需要手动创建。
+或者，如果你想手动配置，就编辑 `$HOME/.claude/settings.json` 配置文件，复制下面的配置，并填入你自己的 API Key。如果没有这个文件的话需要手动创建。
 
 ```json
 {
@@ -48,15 +48,15 @@ npx @z_ai/coding-helper
 }
 ```
 
-配置成功之后，在命令行中切换到你要进行的项目，打开 CC，这时候应该不会弹出登录提示，这样就配置成功了。值得一提的是，启用了质谱清言的模型之后，虽然 CC 界面里显示的模型还是 claude 模型，但是实际上已经替换为了 GLM 模型，这一点需要注意。
+配置成功之后，在命令行中切换到你要进行的项目，打开 CC，这时候应该不会弹出登录提示，这样就配置成功了。值得一提的是，启用了智谱清言的模型之后，虽然 CC 界面里显示的模型名称还是 Claude 模型，但实际底层已经替换为了 GLM 模型，这一点需要注意。
 
 ### 配置技能
 
-最近 Claude 还推出一个强大的功能 ──Agent Skills，本质上他还是一段提示词，告诉大模型现在你应该怎么做。但是这就是他有趣的地方了。以前我们要让大模型实现复杂的功能，需要自己配置一个个 agent，然后设计流程图将他们串联起来，这样做起来不仅费事，而且不通用，消耗的 token 还比较多。
+最近 Claude 还推出一个强大的功能——Agent Skills。本质上它还是一段提示词，告诉大模型现在应该怎么做，但设计思路很有意思。以前我们要让大模型实现复杂的功能，需要自己配置一个个 Agent，再设计流程图将它们串联起来，这样做不仅费事，而且不通用，消耗的 Token 也比较多。
 
-而 Claude Skills 就不一样了，他其实就是一些 Markdown 格式的文件和代码，里面编写了大模型需要使用的技能和说明。大模型会在需要的时候去加载这些文件。这样做的好处一方面节约了 token，更重要的是，它把大模型需要的技能单独剥离出来，实现了通用化。实际上现在已经有了 Claude Skills Market，在里面有大量社区技能，你可以像安装插件一样去安装他们，强化大模型的能力。
+而 Claude Skills 就不一样了，它其实就是一些 Markdown 格式的文件和脚本，里面编写了大模型需要使用的技能说明。大模型会在需要的时候按需加载这些文件。这样做一方面节约了 Token，更重要的是把大模型需要的技能单独剥离出来，实现了复用与通用化。目前社区已经有了不少技能市场，你可以像安装插件一样安装它们，扩展大模型的能力。
 
-要在 CC 中配置技能很简单，因为这个概念就是他家提出来的，可以直接使用内置的功能来安装技能。以`planning-with-files`技能为例，打开 CC，依次输入下面两行命令即可安装这个技能。
+要在 CC 中配置技能很简单，可以直接使用内置命令来安装。以 `planning-with-files` 技能为例，打开 CC，依次输入下面两行命令即可安装这个技能。
 
 ```sh
 /plugin marketplace add OthmanAdi/planning-with-files
@@ -68,9 +68,9 @@ npx @z_ai/coding-helper
 - [skillsmp](https://skillsmp.com/zh)
 - [mcpservers](https://mcpservers.org/claude-skills)
 
-## opencode
+## OpenCode
 
-最近还有一个比较火的开源代码智能体 opencode。
+最近还有一个比较火的开源代码智能体 OpenCode。
 
 ### 安装
 
@@ -78,7 +78,7 @@ npx @z_ai/coding-helper
 npm i -g opencode-ai
 ```
 
-opencode 的使用方法和 Claude Code 类似。值得一提的是，opencode 默认就可以使用免费的 GLM-4.7 模型，如果只是想试用一下的话，opencode 是一个不错的选择。
+OpenCode 的使用方法和 Claude Code 类似。值得一提的是，OpenCode 默认就可以使用免费的 GLM-4.7 模型，如果只是想试用一下的话，OpenCode 是一个不错的选择。
 
 ## Factory Droid
 
@@ -98,7 +98,7 @@ irm https://app.factory.ai/cli/windows | iex
 npx @z_ai/coding-helper
 ```
 
-配置文件路径为`$HOME/.factory/config.json`，文件内容如下。
+配置文件路径为 `$HOME/.factory/config.json`，文件内容如下。
 
 ```json
 {
@@ -115,7 +115,7 @@ npx @z_ai/coding-helper
 }
 ```
 
-## crush
+## Crush
 
 ### 安装
 
@@ -131,7 +131,7 @@ npm install -g @charmland/crush
 npx @z_ai/coding-helper
 ```
 
-配置文件路径为`$HOME/.config/crush/crush.json`，内容如下。
+配置文件路径为 `$HOME/.config/crush/crush.json`，内容如下。
 
 ```json
 {
