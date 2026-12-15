@@ -1,5 +1,5 @@
 ---
-title: Building a New Blog Theme with GPT 6.3 Astra
+title: Building the KeyStack Blog Theme with GPT 6.3 Astra
 description: "With a free first month of OpenAI Plus, I used GPT 6.3 Astra and Three.js to build KeyStack, a mechanical keyboard Hugo theme for my tech blog—here is how it came together."
 date: 2026-12-15
 categories: [ai]

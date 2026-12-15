@@ -1,5 +1,5 @@
 ---
-title: 我用 GPT 6.3 Astra 做了一个新的博客主题
+title: 我用 GPT 6.3 Astra 做了一个新的博客主题 KeyStack
 description: "趁着 OpenAI Plus 首月免费，我用 GPT 6.3 Astra 和 Three.js 给 Hugo 技术博客做了一套机械键盘风格的新主题 KeyStack，记录折腾过程、主题特性以及重新开始更新的计划。"
 date: 2026-12-15
 categories: [ai]

@@ -1,5 +1,5 @@
 ---
-title: GPT 6.3 Astra で新しいブログテーマを作ってみた
+title: GPT 6.3 Astra で新しいブログテーマ KeyStack を作ってみた
 description: "OpenAI Plus 初月無料キャンペーンを機に、GPT 6.3 Astra と Three.js で技術ブログ用のメカニカルキーボード風 Hugo テーマ「KeyStack」を作成。制作過程とテーマの特徴、今後の更新計画をまとめました。"
 date: 2026-12-15
 categories: [ai]
