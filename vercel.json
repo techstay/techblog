@@ -6,6 +6,6 @@
     }
   },
   "installCommand": "dnf install -y golang jq",
-  "buildCommand": "module=$(hugo config mounts | jq -er 'select(.path | endswith(\"/hugo-theme-keystack\")).dir') && node \"$module/scripts/build.mjs\"",
+  "buildCommand": "module=$(hugo config mounts | sed -n '/^{/,$p' | jq -er 'select(.path | endswith(\"/hugo-theme-keystack\")).dir') && node \"$module/scripts/build.mjs\"",
   "outputDirectory": "public"
 }
