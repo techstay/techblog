@@ -2,15 +2,15 @@
 
 ## Blog & Content Guidelines
 
-- **Multilingual Support**: English content is located in `content/en/`, Simplified Chinese in `content/zh/`.
+- **Multilingual Support**: English content is located in `content/en/`, Japanese in `content/ja/`, and Simplified Chinese in `content/zh/`.
 - **Theme**: KeyStack lives in the independent sibling repository `../hugo-theme-keystack`. Site overrides belong in `hugo.toml`.
 - **Content Integrity**: When updating or deleting posts, ensure no orphaned links exist in menus, taxonomies, or other articles.
 
 ## Build & Deployment Guidelines
 
-- **Hugo Modules without vendoring**: The theme is pulled as a Hugo Module (`go.mod`) without committing `_vendor/`. Vercel's build container ships no Go binary by default, so `vercel.json` installs it via `dnf install -y golang && npm ci` in `installCommand`.
-- **After any theme release**: tag and push the new version in `../hugo-theme-keystack`, then run `hugo mod get github.com/techstay/hugo-theme-keystack@<tag> && hugo mod tidy` and commit the updated `go.mod`/`go.sum`.
-- **Local build parity**: `hugo --gc --minify` is the same command Vercel runs via `scripts/build.sh`; production also runs `scripts/sync-algolia.sh` afterwards, which no-ops unless `VERCEL_ENV=production` and `ALGOLIA_APP_ID` are set.
+- **Hugo Modules without vendoring**: The theme is pulled as a Hugo Module (`go.mod`) without committing `_vendor/`. Vercel's build container ships no Go binary by default, so `vercel.json` installs it via `dnf install -y golang jq` in `installCommand`.
+- **Zero-tag `@main` theme updates**: Push theme changes to `main` in `../hugo-theme-keystack` without creating version tags, then run `.\UpdateTheme.ps1` (which runs `GOPROXY=direct hugo mod get github.com/techstay/hugo-theme-keystack@main && hugo mod tidy`) and commit the updated `go.mod`/`go.sum`.
+- **Local build parity**: `hugo --gc --minify` builds the site; Vercel production builds delegate to the theme's `scripts/build.mjs` resolved via `hugo config mounts`, which builds and runs `sync-algolia.mjs` (a no-op unless `VERCEL_ENV=production` and Algolia credentials are set).
 
 ## Version Control & Commit Guidelines
 

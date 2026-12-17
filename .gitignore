@@ -9,15 +9,8 @@ resources/
 # hugo build artifacts
 assets/jsconfig.json
 
-# node (atomic-algolia index sync)
-node_modules/
-# local Algolia credentials for `npm run algolia` (auto-loaded by atomic-algolia)
-.env
-
+# local secrets & tool outputs
 .vercel
 .env*
-
 scripts/.env
 output/
-
-/themes/hugo-theme-keystack/
