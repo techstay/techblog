@@ -2,10 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "build": {
     "env": {
-      "HUGO_VERSION": "0.171.0"
+      "HUGO_VERSION": "0.172.0"
     }
   },
-  "installCommand": "curl -sLJO https://github.com/sass/dart-sass/releases/download/1.104.0/dart-sass-1.104.0-linux-x64.tar.gz && tar -xf dart-sass-1.104.0-linux-x64.tar.gz && mv dart-sass bin && rm -f dart-sass-1.104.0-linux-x64.tar.gz && npm ci",
-  "buildCommand": "export PATH=$PWD/bin:$PATH && hugo --gc --minify && sh scripts/sync-algolia.sh",
+  "installCommand": "dnf install -y golang && npm ci",
+  "buildCommand": "sh scripts/build.sh && sh scripts/sync-algolia.sh",
   "outputDirectory": "public"
 }

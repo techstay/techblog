@@ -1,0 +1,72 @@
+ai:
+  name: AI
+  zh: 我对人工智能的兴趣，既在于模型能做什么，也在于它什么时候会出错。这里记录我试用不同模型和应用的过程，以及判断输出是否可靠、使用成本是否值得的方法。
+  en: How well does AI work on real tasks? I try different models and applications and look at where they help, what they cost and how they fail.
+agent:
+  name: AI Agent
+  zh: 从理解目标、拆分任务到调用工具和检查结果，AI 智能体怎样完成一项工作？这里记录我设计和使用智能体的经验，尤其关注哪些步骤可以交给它，哪些需要人来判断。
+  en: Notes on how AI agents plan tasks, use tools and check results, with a focus on where human judgment still matters.
+workflow:
+  name: Workflow
+  zh: 一件事反复做上几遍，就值得停下来看看哪些步骤可以省掉。这里记录我怎样梳理工作流程、让不同工具配合起来，以及怎样判断一次自动化改造究竟有没有节省时间。
+  en: I trace recurring tasks from start to finish, connect tools and check whether a change to my workflow actually saves time.
+browser:
+  name: Browser
+  zh: 浏览器是我每天用得最多的软件之一。这里聊聊不同浏览器的操作习惯、扩展生态和隐私选项，也记录网页显示异常、功能冲突或浏览体验变慢时的排查思路。
+  en: Explore browser features, extensions and privacy settings, along with ways to investigate slow pages and unexpected behavior on the web.
+firefox:
+  name: Firefox
+  zh: Firefox 有不少值得慢慢摸索的设置。这里整理我在日常浏览中发现的实用功能、扩展和界面调整方法，也记录版本变化带来的使用差异和遇到问题时的解决办法。
+  en: My notes on living with Firefox, from useful preferences and extensions to changes between releases and fixes for everyday annoyances.
+anki:
+  name: Anki
+  zh: 怎样把想记住的知识变成一张好用的卡片，又怎样让每天的复习量保持在能坚持的范围内？这里记录我使用 Anki 制作和整理学习材料、安排复习以及调整学习习惯的经验。
+  en: Practical notes on making Anki cards, organizing study materials and keeping daily reviews manageable as a collection grows.
+learning:
+  name: Learning
+  zh: 从第一次接触陌生概念，到能独立解决问题，中间往往要试过好几种学法。这里记录我选择学习资料、安排练习和复习的过程，也分享判断自己是否真正掌握知识的办法。
+  en: How I choose resources, practice unfamiliar skills and check whether I can apply what I have learned without looking up the answer.
+customization:
+  name: Customization
+  zh: 软件的默认设置未必适合每个人。这里记录我怎样按自己的习惯调整界面布局、快捷键和操作方式，也会考虑改动是否方便恢复，以及软件升级后还能不能继续使用。
+  en: Notes on adapting interfaces, shortcuts and software behavior to personal preferences, with an eye on reversibility and future updates.
+windows:
+  name: Windows
+  zh: 这里收录我把 Windows 作为日常工作和开发平台时积累的经验。从理解系统功能、调整使用习惯到处理软件兼容和运行异常，记录每次遇到问题时的判断依据和解决过程。
+  en: My experiences using Windows for work and development, including system features, software compatibility and troubleshooting.
+fedora:
+  name: Fedora
+  zh: Fedora 的更新节奏怎样影响日常使用和开发？这里记录我在不同版本中管理软件、配置桌面和开发环境的经历，以及系统升级或硬件支持出现问题时的排查过程。
+  en: Notes on running Fedora across releases, managing packages and development environments, and resolving hardware or upgrade issues.
+linux:
+  name: Linux
+  zh: 使用 Linux 时，同一个问题在不同发行版和运行环境下可能有不同的答案。这里整理我使用命令行、管理软件与服务、理解系统行为和排查故障时积累的实践经验。
+  en: Explore the Linux command line, packages and services through practical notes on how system behavior varies across distributions.
+async:
+  name: Async
+  zh: 程序在等待输入输出时还能做什么？从任务的启动、暂停和恢复，到并发执行时的错误处理和资源释放，这里讨论异步程序的运行方式，以及怎样让执行过程更容易理解。
+  en: Explore what happens while a program waits for I/O, how asynchronous tasks interact and how to reason about errors and cleanup.
+python:
+  name: Python
+  zh: 从临时解决一个小问题的脚本到需要长期维护的项目，这里记录我用 Python 写程序的经验。内容涉及语言特性、常用库和开发工具，也关注代码的可读性与运行效率。
+  en: My Python programming notes cover language features, libraries and tooling, from one-off scripts to projects that need ongoing maintenance.
+java:
+  name: Java
+  zh: 写 Java 程序时，有些问题看编译器提示就能找到答案，有些则要追到运行时。这里通过代码示例讨论语言特性、标准库和虚拟机的工作方式，以及它们对程序设计的影响。
+  en: Explore Java language features, standard libraries and the JVM through examples that connect compiler feedback to runtime behavior.
+type-system:
+  name: Type System
+  zh: 类型可以表达哪些约束，又有哪些错误需要等程序运行后才会暴露？这里从不同语言的代码示例出发，讨论类型推断、泛型和类型之间的关系如何影响接口设计与代码复用。
+  en: How do type systems shape API design? Explore type inference, generics and the boundary between compile-time and runtime checks.
+keepassxc:
+  name: KeePassXC
+  zh: KeePassXC 让用户自己保管密码数据库，也把整理和维护的责任交给了用户。这里记录我管理登录信息、让密码库配合其他应用工作，以及在便利与安全之间做取舍的经验。
+  en: Notes on managing credentials with KeePassXC, maintaining a local password database and balancing convenience with security across apps.
+security:
+  name: Security
+  zh: 保护个人账号、设备和数据，先要弄清楚可能遇到哪些风险。这里从日常使用场景出发，讨论身份验证、访问权限和隐私设置，也关注安全措施给实际操作带来的影响。
+  en: Practical notes on protecting accounts, devices and personal data, with a focus on authentication, permissions and privacy choices.
+ventoy:
+  name: Ventoy
+  zh: 用 Ventoy 管理启动介质时，除了镜像本身，还要考虑设备的启动方式和兼容性。这里整理我在不同电脑上准备、维护和使用启动盘的经验，以及遇到启动问题时的排查思路。
+  en: Field notes on preparing and maintaining bootable media with Ventoy, testing image compatibility and diagnosing startup problems.

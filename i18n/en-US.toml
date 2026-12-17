@@ -1,0 +1,8 @@
+seoTagsDescription = "Explore the blog by tag. Follow a tool, language or concept across categories to see how it comes up in different projects and situations."
+seoCategoriesDescription = "Browse the blog by subject. Each category introduces an area of interest and brings together related explanations, tutorials and personal notes."
+seoTagDescription = "Explore notes on {{ . }} across the blog. Browse summaries by date and open each post for practical examples and the reasoning behind them."
+seoCategoryTitle = "{{ . }} guides"
+seoCategoryDescription = "Explore the {{ . }} category, with technical notes and tutorials organized by date. Read the summaries to find topics relevant to your work."
+seoArchivesDescription = "Look up past articles by year and month, revisit a post you remember reading or follow how my technical interests have changed over time."
+seoPostsTitle = "All technical articles and tutorials"
+seoPostsDescription = "Read the latest posts or browse earlier writing in reverse chronological order. Filter by category and use summaries to find a guide or technical note."

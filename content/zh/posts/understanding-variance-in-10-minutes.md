@@ -1,10 +1,12 @@
 ---
 aliases:
-  - /posts/understanding-variance-in-10-minutes.html
+  - /zh/posts/understanding-variance-in-10-minutes/
 title: 十分钟看懂协变和逆变
-date: 2023-05-27
-categories: [java]
-tags: [java]
+description: "猫是动物，装猫的列表也能当作动物列表使用吗？从 Java 里的猫、狗和动物商人出发，比较数组与泛型集合的读写限制，理解协变、逆变和不变各自允许哪些操作。"
+date: 2023-05-07
+categories: [programming]
+tags: [java, type-system]
+cover: https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a?auto=format&fit=crop&w=1600&q=85
 lightgallery: false
 comment: true
 ---

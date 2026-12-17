@@ -1,10 +1,10 @@
 ---
-aliases:
-  - /posts/understanding-python-async-in-ten-minutes.html
 title: Understanding Python Asynchronous Programming in 10 Minutes
+description: "Why do two awaited Python coroutines still run in sequence? Compare timings and see how asyncio.gather and TaskGroup handle failures in concurrent tasks."
 date: 2025-05-09
-categories: [python]
-tags: [python]
+categories: [programming]
+tags: [python, async]
+cover: https://images.unsplash.com/photo-1605379399642-870262d3d051?auto=format&fit=crop&w=1600&q=85
 lightgallery: false
 comment: true
 ---

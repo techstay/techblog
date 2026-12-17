@@ -6,6 +6,6 @@ if [ "$VERCEL_ENV" != "production" ] || [ -z "$ALGOLIA_APP_ID" ]; then
   exit 0
 fi
 
-# EN site lives at the root, ZH under /zh/
-ALGOLIA_INDEX_NAME=index.en ALGOLIA_INDEX_FILE=./public/index.json npm run algolia --silent
-ALGOLIA_INDEX_NAME=index.zh-cn ALGOLIA_INDEX_FILE=./public/zh/index.json npm run algolia --silent
+# ZH site lives at the root, EN under /en/
+ALGOLIA_INDEX_NAME=index.zh-cn ALGOLIA_INDEX_FILE=./public/index.json npm run algolia --silent
+ALGOLIA_INDEX_NAME=index.en ALGOLIA_INDEX_FILE=./public/en/index.json npm run algolia --silent

@@ -1,11 +1,14 @@
 {
   "name": "techblog",
   "private": true,
-  "description": "Hugo + Blowfish blog (index sync via atomic-algolia)",
+  "description": "Hugo + KeyStack (Three.js and Algolia index sync)",
   "scripts": {
     "algolia": "atomic-algolia"
   },
   "devDependencies": {
     "atomic-algolia": "^0.3.19"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
   }
 }

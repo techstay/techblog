@@ -1,10 +1,10 @@
 ---
-aliases:
-  - /posts/understanding-variance-in-10-minutes.html
 title: Understanding Covariance and Contravariance in 10 Minutes
+description: "Can a list of cats stand in for a list of animals? Use Java arrays and generic collections to explore covariance, contravariance and invariance."
 date: 2023-05-07
-categories: [java]
-tags: [java]
+categories: [programming]
+tags: [java, type-system]
+cover: https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a?auto=format&fit=crop&w=1600&q=85
 lightgallery: false
 comment: true
 ---

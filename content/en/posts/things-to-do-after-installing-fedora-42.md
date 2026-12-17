@@ -1,10 +1,10 @@
 ---
-aliases:
-  - /posts/things-to-do-after-installing-fedora-42.html
 title: Things to Do After Installing Fedora 42
+description: "After installing Fedora 42, update the system, set up NVIDIA drivers and tune startup. Customize GNOME with extensions, the WhiteSur theme and a new GRUB theme."
 date: 2025-05-31
-categories: [linux]
+categories: [systems]
 tags: [linux, fedora]
+cover: https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=85
 lightgallery: false
 comment: true
 ---
