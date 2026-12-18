@@ -1,8 +1,9 @@
 # Usage: .\UpdateTheme.ps1 [ref]
 # Example: .\UpdateTheme.ps1         (defaults to latest `main` commit via Go pseudo-version)
+#          .\UpdateTheme.ps1 v1.0.0  (pin a release tag)
 #          .\UpdateTheme.ps1 <sha>   (pin a specific commit)
 #
-# KeyStack is tracked directly on `main` without manual release tags.
+# KeyStack tracks `main` by default for routine updates, and optionally uses release tags.
 param(
   [string]$Version = 'main'
 )

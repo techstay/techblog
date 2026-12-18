@@ -9,7 +9,7 @@
 ## Build & Deployment Guidelines
 
 - **Hugo Modules without vendoring**: The theme is pulled as a Hugo Module (`go.mod`) without committing `_vendor/`. Vercel's build container ships no Go binary by default, so `vercel.json` installs it via `dnf install -y golang jq` in `installCommand`.
-- **Zero-tag `@main` theme updates**: Push theme changes to `main` in `../hugo-theme-keystack` without creating version tags, then run `.\UpdateTheme.ps1` (which runs `GOPROXY=direct hugo mod get github.com/techstay/hugo-theme-keystack@main && hugo mod tidy`) and commit the updated `go.mod`/`go.sum`.
+- **Flexible `@main` or tagged theme updates**: Push routine theme changes to `main` in `../hugo-theme-keystack` without requiring a version tag, and create/push a release tag (e.g., `v1.0.0`) whenever changes are verified and ready for a release. In `techblog`, run `.\UpdateTheme.ps1` (defaults to `@main`, or pass a tag/commit ref such as `.\UpdateTheme.ps1 v1.0.0`), then commit the updated `go.mod`/`go.sum`.
 - **Local build parity**: `hugo --gc --minify` builds the site; Vercel production builds delegate to the theme's `scripts/build.mjs` resolved via `hugo config mounts`, which builds and runs `sync-algolia.mjs` (a no-op unless `VERCEL_ENV=production` and Algolia credentials are set).
 
 ## Version Control & Commit Guidelines
