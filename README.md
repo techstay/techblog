@@ -17,9 +17,8 @@ hugo server -D
 # Create a Chinese draft in content/zh/posts/<slug>.md (default)
 .\NewPost.ps1 my-new-post
 
-# Or specify language / create zh+en+ja drafts together
+# Or specify language (zh / en / ja)
 .\NewPost.ps1 my-new-post -Lang en
-.\NewPost.ps1 my-new-post -All
 ```
 
 Or run Hugo directly: `hugo new content/zh/posts/<slug>.md`. Default archetype (`archetypes/posts.md`) populates local `+08:00` `date` and `draft: true`.
