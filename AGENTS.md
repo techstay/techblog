@@ -3,6 +3,7 @@
 ## Blog & Content Guidelines
 
 - **Multilingual Support**: English content is located in `content/en/`, Japanese in `content/ja/`, and Simplified Chinese in `content/zh/`.
+- **New Posts**: Use `.\NewPost.ps1 <slug> [-Lang zh|en|ja] [-All]` (or `hugo new content/<lang>/posts/<slug>.md`), which uses `archetypes/posts.md` with accurate local `date` and `draft: true`.
 - **Theme**: KeyStack lives in the independent sibling repository `../hugo-theme-keystack`. Site overrides belong in `hugo.toml`.
 - **Content Integrity**: When updating or deleting posts, ensure no orphaned links exist in menus, taxonomies, or other articles.
 

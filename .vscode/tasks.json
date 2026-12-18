@@ -31,11 +31,47 @@
       "detail": "Build production static site into public/"
     },
     {
+      "label": "hugo: new post",
+      "type": "shell",
+      "command": "pwsh",
+      "args": [
+        "-File",
+        ".\\NewPost.ps1",
+        "${input:slug}",
+        "-Lang",
+        "${input:lang}"
+      ],
+      "problemMatcher": [],
+      "detail": "Create a new draft post in content/<lang>/posts/"
+    },
+    {
       "label": "hugo: update theme",
       "type": "shell",
-      "command": "git submodule update --remote themes/blowfish",
+      "command": "pwsh",
+      "args": [
+        "-File",
+        ".\\UpdateTheme.ps1"
+      ],
       "problemMatcher": [],
-      "detail": "Update Blowfish theme submodule to latest remote commit"
+      "detail": "Update KeyStack theme module via UpdateTheme.ps1"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "lang",
+      "description": "Content language directory",
+      "type": "pickString",
+      "options": [
+        "zh",
+        "en",
+        "ja"
+      ],
+      "default": "zh"
+    },
+    {
+      "id": "slug",
+      "description": "Post slug (e.g. my-new-post)",
+      "type": "promptString"
     }
   ]
 }

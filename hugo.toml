@@ -79,12 +79,7 @@ enableEmoji = true
     enable = true
     license_type = "by-nc-nd"
     [params.article_copyright.content]
-      author = true
       link = true
-      title = false
-      date = false
-      updated = false
-      license = true
 
 # ------------------------------ 简体中文 (root) ------------------------------
 [languages.zh]
