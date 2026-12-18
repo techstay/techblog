@@ -2,9 +2,10 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "hugo: server",
+      "label": "Serve Drafts",
       "type": "shell",
-      "command": "hugo server -D --disableFastRender",
+      "command": "hugo server -D --bind 0.0.0.0 -O --disableFastRender",
+      "isBackground": true,
       "problemMatcher": [],
       "presentation": {
         "reveal": "always",
@@ -16,10 +17,10 @@
         "kind": "build",
         "isDefault": true
       },
-      "detail": "Start local Hugo development server (with drafts)"
+      "detail": "Start local Hugo development server (with drafts, LAN binding, and auto-open)"
     },
     {
-      "label": "hugo: build",
+      "label": "Build",
       "type": "shell",
       "command": "hugo --gc --minify",
       "problemMatcher": [],
@@ -31,11 +32,48 @@
       "detail": "Build production static site into public/"
     },
     {
-      "label": "hugo: update theme",
+      "label": "New Post",
       "type": "shell",
-      "command": "git submodule update --remote themes/blowfish",
+      "command": "pwsh",
+      "args": [
+        "-File",
+        ".\\NewPost.ps1",
+        "${input:slug}",
+        "-Lang",
+        "${input:lang}"
+      ],
       "problemMatcher": [],
-      "detail": "Update Blowfish theme submodule to latest remote commit"
+      "detail": "Create a new draft post in content/<lang>/posts/"
+    },
+    {
+      "label": "Update Theme",
+      "type": "shell",
+      "command": "pwsh",
+      "args": [
+        "-File",
+        ".\\UpdateTheme.ps1"
+      ],
+      "problemMatcher": [],
+      "group": "build",
+      "detail": "Update KeyStack theme module via UpdateTheme.ps1"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "lang",
+      "description": "Content language directory",
+      "type": "pickString",
+      "options": [
+        "zh",
+        "en",
+        "ja"
+      ],
+      "default": "zh"
+    },
+    {
+      "id": "slug",
+      "description": "Post slug (e.g. my-new-post)",
+      "type": "promptString"
     }
   ]
 }

@@ -7,9 +7,27 @@ Techstay's blog, <https://techstay.tech>
 
 ## Development
 
-```sh
-hugo server
+```powershell
+# Start local preview with drafts, LAN binding, and auto-open browser
+.\LocalRun.ps1
+
+# Or run Hugo directly
+hugo server -D
 ```
+
+VS Code tasks are configured in `.vscode/tasks.json` (`Serve Drafts`, `Build`, `New Post`, `Update Theme`).
+
+## New Post
+
+```powershell
+# Create a Chinese draft in content/zh/posts/<slug>.md (default)
+.\NewPost.ps1 my-new-post
+
+# Or specify language (zh / en / ja)
+.\NewPost.ps1 my-new-post -Lang en
+```
+
+Or run Hugo directly: `hugo new content/zh/posts/<slug>.md`. Default archetype (`archetypes/posts.md`) populates local `+08:00` `date` and `draft: true`.
 
 ## Build
 
@@ -22,7 +40,7 @@ Output goes to `public/`.
 ## Notes
 
 - Chinese, English and Japanese content lives in `content/zh`, `content/en` and `content/ja`.
-- Install Go 1.23+ and Hugo. The pinned KeyStack module builds the site and search indexes. Run `.\UpdateTheme.ps1` to track the latest `main` commit via Go pseudo-version (no manual theme release tags required).
+- Install Go 1.23+ and Hugo. The pinned KeyStack module builds the site and search indexes. Run `.\UpdateTheme.ps1` to track the latest `main` commit (or pass a release tag such as `.\UpdateTheme.ps1 v1.0.1`).
 - Configure site-specific overrides in `hugo.toml`; general defaults and code highlighting live in KeyStack. Vercel resolves the module with `jq` and delegates builds to `$module/scripts/build.mjs`. For a local theme checkout, set `HUGO_MODULE_REPLACEMENTS=github.com/techstay/hugo-theme-keystack->C:/path/to/hugo-theme-keystack` before building. Keep write credentials in production environment variables.
 - Set `cover` and `banner` in front matter. Static images under `static/img/` are served at `/img/`.
 - To find new cover photos, use the Unsplash helper (ported from the life blog): `uv run scripts/unsplash.py search "keyword" --orientation landscape`. It lists candidates; adding `--no-interactive` downloads the first result to `output/`. The key is read from `scripts/.env` (`UNSPLASH_ACCESS_KEY`). Downscale and convert downloads to WebP before committing them.
