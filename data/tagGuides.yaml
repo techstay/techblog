@@ -70,3 +70,19 @@ ventoy:
   name: Ventoy
   zh: 用 Ventoy 管理启动介质时，除了镜像本身，还要考虑设备的启动方式和兼容性。这里整理我在不同电脑上准备、维护和使用启动盘的经验，以及遇到启动问题时的排查思路。
   en: Field notes on preparing and maintaining bootable media with Ventoy, testing image compatibility and diagnosing startup problems.
+spacex:
+  name: SpaceX
+  zh: SpaceX 把航天发射做成了高频迭代的工程与商业生意。这里记录我对猎鹰回收、星舰试飞、星链以及商业航天竞争格局的观察和判断。
+  en: Notes and commentary on SpaceX's rapid-iteration engineering, reusable launch systems, Starlink, and the commercial spaceflight landscape.
+starship:
+  name: Starship
+  zh: 从早期试飞到完全可重复使用，星舰每一次飞行都在验证新的工程边界。这里持续记录星舰各次关键试飞的进展与个人观察。
+  en: Tracking key test flights, technical milestones, and broader reflections as SpaceX's Starship advances toward full reusability.
+starlink:
+  name: Starlink
+  zh: 近地轨道巨型星座改变了卫星通信的延迟和带宽，也重塑了火箭发射的商业闭环。这里聊聊星链的技术取舍、轨道资源与市场影响。
+  en: Reflections on Starlink's low-Earth-orbit constellation, its engineering trade-offs, orbital dynamics, and business model.
+aerospace:
+  name: Aerospace
+  zh: 商业航天、可回收火箭与轨道基础设施是当下最值得长期关注的大型工程领域之一。这里收纳相关的科普、动态观察与感想。
+  en: Observations and commentary on commercial spaceflight, reusable rockets, and orbital infrastructure.
